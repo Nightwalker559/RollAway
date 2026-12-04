@@ -2,6 +2,11 @@
 
 ---
 
+## Unreleased (12.2)
+
+### Changed
+- TOC: added interface 120200 (patch 12.2).
+
 ## 3.1.9
 
 ### New
