@@ -102,7 +102,6 @@ L["confirm_type_pass"]     = "Passen"
 L["season1_tab"]         = "Season 1"
 L["season2_tab"]         = "Season 2 (12.1)"
 L["season3_tab"]         = "Season 3 (12.2)"
-L["season_coming_soon"]  = "Demnächst verfügbar"
 L["patch_12_0"]          = "Patch 12.0"
 L["patch_12_1"]          = "Patch 12.1"
 L["nemesis_delve_label"] = "(Nemesis-Tiefe)"
@@ -137,6 +136,12 @@ L["dungeon_murder_row"]           = "Mördergasse"
 L["dungeon_den_of_nalorakk"]      = "Nalorakks Bau"
 L["dungeon_blinding_vale"]        = "Das blendende Tal"
 L["dungeon_voidscar_arena"]       = "Arena der Leerennarbe"
+
+------------------------------------------------------------------------
+-- Season 3 Dungeon-Namen (12.2); die übrigen sechs stehen bei Season 1 und Legacy
+------------------------------------------------------------------------
+L["dungeon_thraegars_stand"]      = "Bollwerk der Thraegar"
+L["dungeon_stonecore"]            = "Der Steinerne Kern"
 
 ------------------------------------------------------------------------
 -- Legacy-Dungeon-Namen für den Reiter "Alle Dungeons" (Modules\PortalOverview.lua)
@@ -253,6 +258,27 @@ L["boss_nymrissa_wavecaller"] = "Nymrissa Wellenrufer"
 ------------------------------------------------------------------------
 L["raid_unbinding_of_kithix"] = "Die Entfesslung von Kith'ix" -- 12.1.5
 L["boss_kithix"]              = "Kith'ix"
+
+------------------------------------------------------------------------
+-- Season 3 Schlachtzug: Der Weltenkern
+-- Bossnamen wie im deDE-Client des 12.2-PTR (Build 71269), dort teils noch englisch:
+-- vor dem Release mit /rawnames neu prüfen.
+------------------------------------------------------------------------
+L["raid_worldcore"]                = "Der Weltenkern"
+L["boss_azhemoth"]                 = "Azhemoth"
+L["boss_kethrezar_oblivions_grasp"] = "Keth'rezar, Oblivion's Grasp"
+L["boss_forgewatcher_eccutus"]     = "Forgewatcher Eccutus"
+L["boss_vixilath"]                 = "Vixilath"
+L["boss_gemellus_prime"]           = "Gemellus Prime"
+L["boss_the_oracle"]               = "The Oracle"
+L["boss_echo_of_archaedas"]        = "Echo of Archaedas"
+L["boss_xalatath"]                 = "Xal'atath"
+
+------------------------------------------------------------------------
+-- Season 3 Lair: Die Zahnradfeste
+------------------------------------------------------------------------
+L["raid_gearhold"]                 = "Die Zahnradfeste"
+L["boss_noctinaxx"]                 = "Noctinaxx"
 
 ------------------------------------------------------------------------
 -- Reiter Tiefen

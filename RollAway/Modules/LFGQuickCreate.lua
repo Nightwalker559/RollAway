@@ -22,8 +22,12 @@ local function DungeonSortLabel(d)
 end
 
 -- The season's dungeons via GetMapTable() (full list if that is empty), sorted by name.
+-- Dungeons without a known lfgID have no Group Finder activity to list and are left out.
 local function ActiveDungeons()
-    local source = RA.GetActiveSeasonDungeons()
+    local source = {}
+    for _, d in ipairs(RA.GetActiveSeasonDungeons()) do
+        if d.lfgID then source[#source + 1] = d end
+    end
     if not C_ChallengeMode then return RA.SortByLabel(source, DungeonSortLabel) end
     local cmIDs = C_ChallengeMode.GetMapTable()
     if not cmIDs or #cmIDs == 0 then return RA.SortByLabel(source, DungeonSortLabel) end

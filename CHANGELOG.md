@@ -4,8 +4,13 @@
 
 ## Unreleased (12.2)
 
+### New
+- Season 3 dungeons: Thraegar's Stand, Maisara Caverns, Magisters' Terrace, Uldaman: Legacy of Tyr, Sanguine Depths, The Underrot, Iron Docks and The Stonecore.
+- Season 3 raid The Worldcore (8 bosses) and the Gearhold lair (Noctinaxx).
+
 ### Changed
 - TOC: added interface 120200 (patch 12.2).
+- Portal overview: a teleport that comes back in a later season is listed only once.
 
 ## 3.1.9
 

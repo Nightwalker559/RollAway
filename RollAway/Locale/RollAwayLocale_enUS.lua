@@ -101,7 +101,6 @@ L["confirm_type_pass"]     = "Pass"
 L["season1_tab"]         = "Season 1"
 L["season2_tab"]         = "Season 2 (12.1)"
 L["season3_tab"]         = "Season 3 (12.2)"
-L["season_coming_soon"]  = "Coming soon"
 L["patch_12_0"]          = "Patch 12.0"
 L["patch_12_1"]          = "Patch 12.1"
 L["nemesis_delve_label"] = "(Nemesis Delve)"
@@ -136,6 +135,12 @@ L["dungeon_murder_row"]           = "Murder Row"
 L["dungeon_den_of_nalorakk"]      = "Den of Nalorakk"
 L["dungeon_blinding_vale"]        = "The Blinding Vale"
 L["dungeon_voidscar_arena"]       = "Voidscar Arena"
+
+------------------------------------------------------------------------
+-- Season 3 dungeon names (12.2); the other six are under Season 1 and Legacy
+------------------------------------------------------------------------
+L["dungeon_thraegars_stand"]      = "Thraegar's Stand"
+L["dungeon_stonecore"]            = "The Stonecore"
 
 ------------------------------------------------------------------------
 -- Legacy dungeon names for the "All Dungeons" tab (Modules\PortalOverview.lua)
@@ -252,6 +257,25 @@ L["boss_nymrissa_wavecaller"] = "Nymrissa Wavecaller"
 ------------------------------------------------------------------------
 L["raid_unbinding_of_kithix"] = "The Unbinding of Kith'ix" -- 12.1.5
 L["boss_kithix"]              = "Kith'ix"
+
+------------------------------------------------------------------------
+-- Season 3 raid: The Worldcore
+------------------------------------------------------------------------
+L["raid_worldcore"]                = "The Worldcore"
+L["boss_azhemoth"]                 = "Azhemoth"
+L["boss_kethrezar_oblivions_grasp"] = "Keth'rezar, Oblivion's Grasp"
+L["boss_forgewatcher_eccutus"]     = "Forgewatcher Eccutus"
+L["boss_vixilath"]                 = "Vixilath"
+L["boss_gemellus_prime"]           = "Gemellus Prime"
+L["boss_the_oracle"]               = "The Oracle"
+L["boss_echo_of_archaedas"]        = "Echo of Archaedas"
+L["boss_xalatath"]                 = "Xal'atath"
+
+------------------------------------------------------------------------
+-- Season 3 lair: The Gearhold
+------------------------------------------------------------------------
+L["raid_gearhold"]                 = "The Gearhold"
+L["boss_noctinaxx"]                 = "Noctinaxx"
 
 ------------------------------------------------------------------------
 -- Delves tab

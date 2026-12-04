@@ -80,7 +80,8 @@ local function BuildSections()
         } },
         { title = "feat_section_bonusroll", show = bonusRolls, items = {
             { name = "feat_name_dungeons", info = "feat_dungeons", open = { tab = "dungeons" },
-              on = function() return char.dungeonAutoPassAll or AnyTrue(char.dungeons) or AnyTrue(char.dungeons_s2) end },
+              on = function() return char.dungeonAutoPassAll or AnyTrue(char.dungeons) or AnyTrue(char.dungeons_s2)
+                  or AnyTrue(char.dungeons_s3) end },
             { name = "feat_name_raids", info = "feat_raids", open = { tab = "raids" },
               on = function() return AnyTrue(char.raidAutoPassDifficulty) or AnyTrue(char.raids) end },
             { name = "feat_name_delves", info = "feat_delves", open = { tab = "delves" },

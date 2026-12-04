@@ -35,7 +35,7 @@ local function BuildAutoPassStatus(tabKey, instanceID)
         local key = DUNGEON_MAP[instanceID]
         if char.dungeonAutoPassAll then
             lines[1] = COLOR_ACTIVE .. RA_L["reminder_ap_dungeon_all"] .. "|r"
-        elseif key and (char.dungeons[key] or char.dungeons_s2[key]) then
+        elseif key and (char.dungeons[key] or char.dungeons_s2[key] or char.dungeons_s3[key]) then
             lines[1] = COLOR_ACTIVE .. RA_L["reminder_ap_dungeon"] .. "|r"
         end
     else

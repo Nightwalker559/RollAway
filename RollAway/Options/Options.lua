@@ -9,10 +9,12 @@ local DBG  = RA.DBG
 
 local SEASON1_DUNGEONS     = RA.DUNGEONS[1]
 local SEASON2_DUNGEONS     = RA.DUNGEONS[2]
+local SEASON3_DUNGEONS     = RA.DUNGEONS[3]
 local SEASON1_DELVES       = RA.DELVES[1]
 local SEASON2_DELVES       = RA.DELVES[2]
 local SEASON1_RAIDS        = RA.RAIDS[1]
 local SEASON2_RAIDS        = RA.RAIDS[2]
+local SEASON3_RAIDS        = RA.RAIDS[3]
 
 -- Shared helpers/constants (OptionsHelpers.lua)
 local UI                = RA.OptionsUI
@@ -43,7 +45,7 @@ local function SeasonTabDefs()
     return {
         { key = "s1", label = RA_L["season1_tab"], devOnly = (RA.ACTIVE_SEASON ~= 1), default = (RA.ACTIVE_SEASON == 1) },
         { key = "s2", label = RA_L["season2_tab"],   devOnly = (RA.ACTIVE_SEASON ~= 2), default = (RA.ACTIVE_SEASON == 2) },
-        { key = "s3", label = RA_L["season3_tab"],   devOnly = true },
+        { key = "s3", label = RA_L["season3_tab"],   devOnly = (RA.ACTIVE_SEASON ~= 3), default = (RA.ACTIVE_SEASON == 3) },
     }
 end
 
@@ -53,13 +55,6 @@ local function MakeSeasonAnchor(seasonPanel)
     anchor:SetSize(1, 1)
     anchor:SetPoint("TOPLEFT", seasonPanel, "TOPLEFT", 0, 0)
     return anchor
-end
-
-local function MakeComingSoonLabel(seasonPanel)
-    local label = seasonPanel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    label:SetPoint("TOPLEFT", seasonPanel, "TOPLEFT", 0, -8)
-    label:SetTextColor(0.5, 0.5, 0.5, 1)
-    label:SetText(RA_L["season_coming_soon"])
 end
 
 -- Tab heading whose "!" carries the explanation of the whole tab.
@@ -470,10 +465,12 @@ BuildOptions = function()
     -- Forward-declared: the master checkbox locks/unlocks them; MakeCheckboxGrid fills them.
     local dngS1Checkboxes = {}
     local dngS2Checkboxes = {}
+    local dngS3Checkboxes = {}
     local function ApplyDungeonAllLock()
         local locked = RollAwayDBChar.dungeonAutoPassAll
         for _, cb in ipairs(dngS1Checkboxes) do cb:SetDisabled(locked) end
         for _, cb in ipairs(dngS2Checkboxes) do cb:SetDisabled(locked) end
+        for _, cb in ipairs(dngS3Checkboxes) do cb:SetDisabled(locked) end
     end
 
     -- All dungeons (any season): OR with the per-dungeon boxes, like the raid difficulty switch.
@@ -491,7 +488,7 @@ BuildOptions = function()
 
     local dngSeasons = MakeSeasonTabs(dng, dngSeasonAnchor, SeasonTabDefs())
 
-    -- Season 1 / Season 2 content
+    -- Season 1 / 2 / 3 content
     local _, dngS1CB = MakeCheckboxGrid(dngSeasons["s1"], MakeSeasonAnchor(dngSeasons["s1"]), -8,
         SortedByName(SEASON1_DUNGEONS, "dungeon_"), RollAwayDBChar.dungeons, "dungeon_")
     dngS1Checkboxes = dngS1CB
@@ -500,9 +497,11 @@ BuildOptions = function()
         SortedByName(SEASON2_DUNGEONS, "dungeon_"), RollAwayDBChar.dungeons_s2, "dungeon_")
     dngS2Checkboxes = dngS2CB
 
-    ApplyDungeonAllLock()
+    local _, dngS3CB = MakeCheckboxGrid(dngSeasons["s3"], MakeSeasonAnchor(dngSeasons["s3"]), -8,
+        SortedByName(SEASON3_DUNGEONS, "dungeon_"), RollAwayDBChar.dungeons_s3, "dungeon_")
+    dngS3Checkboxes = dngS3CB
 
-    MakeComingSoonLabel(dngSeasons["s3"])
+    ApplyDungeonAllLock()
 
     -- Tab: Delves
     local dlv = tabPanels["delves"]
@@ -656,7 +655,13 @@ BuildOptions = function()
         { raidS2PairSections[2] }, RollAwayDBChar.raids,
         { unbinding_of_kithix = "|cff888888[12.1.5]|r" })
 
-    MakeComingSoonLabel(raidSeasons["s3"])
+    -- Season 3 (The Worldcore + the Gearhold lair, grouped by raid like Season 1).
+    local raidS3Sections = FillRaidSections({
+        { key = "worldcore", bosses = {} },
+        { key = "gearhold",  bosses = {} },
+    }, SEASON3_RAIDS)
+
+    MakeBossSectionGrid(raidSeasons["s3"], MakeSeasonAnchor(raidSeasons["s3"]), raidS3Sections, RollAwayDBChar.raids)
 
     -- Tab: Prey
     local preyPanel = tabPanels["prey"]

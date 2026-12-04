@@ -32,3 +32,17 @@ RA.DUNGEONS[2] = {
     { key = "blinding_vale",        mapID = 2859, cmID = 584, lfgID = 1949, portalSpellID = 1286801, expansion = "midnight" },
     { key = "voidscar_arena",       mapID = 2923, cmID = 585, lfgID = 1951, portalSpellID = 1286804, expansion = "midnight" },
 }
+
+-- Season 3 dungeons (12.2), mapID/cmID/lfgID from /rawseason on the 12.2 PTR (build 71269).
+-- lfgID nil: the Group Finder does not list the activity yet. portalSpellID nil: teleport
+-- spell not known yet; the revived dungeons keep the teleport they already had.
+RA.DUNGEONS[3] = {
+    { key = "thraegars_stand",   mapID = 3062, cmID = 593, lfgID = nil,  portalSpellID = nil,     expansion = "midnight"     },
+    { key = "maisara_caverns",   mapID = 2874, cmID = 560, lfgID = nil,  portalSpellID = 1254559, expansion = "midnight"     },
+    { key = "magisters_terrace", mapID = 2811, cmID = 558, lfgID = 1760, portalSpellID = 1254572, expansion = "midnight"     },
+    { key = "uldaman",           mapID = 2451, cmID = 403, lfgID = 1188, portalSpellID = 393222,  expansion = "dragonflight" },
+    { key = "sanguine_depths",   mapID = 2284, cmID = 380, lfgID = 705,  portalSpellID = 354469,  expansion = "shadowlands"  },
+    { key = "underrot",          mapID = 1841, cmID = 251, lfgID = nil,  portalSpellID = 410074,  expansion = "bfa"          },
+    { key = "iron_docks",        mapID = 1195, cmID = 169, lfgID = nil,  portalSpellID = 159896,  expansion = "wod"          },
+    { key = "stonecore",         mapID = 725,  cmID = 541, lfgID = nil,  portalSpellID = nil,     expansion = "cataclysm"    },
+}

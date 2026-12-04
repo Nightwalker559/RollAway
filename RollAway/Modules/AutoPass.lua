@@ -116,6 +116,7 @@ local function ComputeAutoPassState()
     -- 1. Dungeon (by mapID): the dungeon is checked or "all dungeons" is on.
     local key = GetCurrentDungeonKey()
     if key and (RollAwayDBChar.dungeons[key] or RollAwayDBChar.dungeons_s2[key]
+                or RollAwayDBChar.dungeons_s3[key]
                 or RollAwayDBChar.dungeonAutoPassAll) then
         return true, RollAwayDBChar.dungeonAutoPassAll and "dungeon_all" or ("dungeon:" .. key)
     end

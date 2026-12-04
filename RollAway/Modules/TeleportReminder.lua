@@ -19,8 +19,13 @@ local buttonByKey    = {} -- dungeon.key -> button
 
 -- Frame creation (once)
 
+-- Dungeons without a known teleport spell (portalSpellID nil) get no button.
 local function CreatePortalButtons(parent, dungeons)
-    for i, dungeon in ipairs(dungeons) do
+    local withTeleport = {}
+    for _, dungeon in ipairs(dungeons) do
+        if dungeon.portalSpellID then withTeleport[#withTeleport + 1] = dungeon end
+    end
+    for i, dungeon in ipairs(withTeleport) do
         local btn = RA.CreatePortalButton("RollAwayTeleportButton"..i, parent, BUTTON_SIZE)
         RA.SetPortalSpell(btn, dungeon.portalSpellID)
         btn.nameKey = "dungeon_"..dungeon.key
