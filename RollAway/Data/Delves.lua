@@ -32,3 +32,11 @@ RA.DELVES[2] = {
     -- instanceType "scenario", instanceID 3043, difficultyID 208
     { key = "labyrinth_of_kindojan", mapID = 3043, patch = "12.1.5" },
 }
+
+-- Season 3 delves (12.2), from wago.tools build 71269 (Map: scenario maps new in 12.2 with
+-- the delve flags). Coreway Descent also has a delve scenario (type 8, like Kindo'jan);
+-- The Letting Chamber (Silvermoon City) has none yet: confirm in game.
+RA.DELVES[3] = {
+    { key = "coreway_descent", mapID = 3097 },
+    { key = "letting_chamber", mapID = 3153 },
+}

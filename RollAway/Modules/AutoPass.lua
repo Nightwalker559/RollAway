@@ -44,6 +44,8 @@ local MIDNIGHT_ZONE_MAPS = {
     [2413] = true, [2480] = true, [2424] = true, [2437] = true,
     -- 12.1
     [2512] = true,  -- The Coiled Isle
+    -- 12.2: The Mantle Vault (2624: second map without parent), wago.tools build 71269
+    [2587] = true, [2624] = true,
 }
 
 -- set[mapID] of the map itself or the nearest parent map that is listed in `set`.
@@ -124,6 +126,7 @@ local function ComputeAutoPassState()
     -- 2. Delve (by mapID): the delve is checked or "all delves" is on.
     key = GetCurrentDelveKey()
     if key and (RollAwayDBChar.delves[key] or RollAwayDBChar.delves_s2[key]
+                or RollAwayDBChar.delves_s3[key]
                 or RollAwayDBChar.delveAutoPassAll) then
         return true, RollAwayDBChar.delveAutoPassAll and "delve_all" or ("delve:" .. key)
     end

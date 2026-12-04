@@ -7,6 +7,8 @@
 ### New
 - Season 3 dungeons: Thraegar's Stand, Maisara Caverns, Magisters' Terrace, Uldaman: Legacy of Tyr, Sanguine Depths, The Underrot, Iron Docks and The Stonecore.
 - Season 3 raid The Worldcore (8 bosses) and the Gearhold lair (Noctinaxx).
+- Season 3 delves: Coreway Descent and The Letting Chamber.
+- Prey auto-pass also works in the new zone The Mantle Vault.
 
 ### Changed
 - TOC: added interface 120200 (patch 12.2).

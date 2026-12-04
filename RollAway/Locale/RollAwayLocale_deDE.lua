@@ -104,6 +104,7 @@ L["season2_tab"]         = "Season 2 (12.1)"
 L["season3_tab"]         = "Season 3 (12.2)"
 L["patch_12_0"]          = "Patch 12.0"
 L["patch_12_1"]          = "Patch 12.1"
+L["patch_12_2"]          = "Patch 12.2"
 L["nemesis_delve_label"] = "(Nemesis-Tiefe)"
 L["label_removed"]       = "(entfernt)"
 
@@ -308,6 +309,12 @@ L["delve_ring_of_glory"]         = "Der Ring des Ruhms"
 L["delve_gnarldor_isle"]         = "Knardorinsel"
 L["delve_venomfall_deeps"]       = "Giftfalltiefen"
 L["delve_labyrinth_of_kindojan"] = "Das Labyrinth von Kindo'jan" -- 12.1.5
+
+------------------------------------------------------------------------
+-- Season 3 Tiefen-Namen (12.2)
+------------------------------------------------------------------------
+L["delve_coreway_descent"]       = "Der Kernwegabstieg"
+L["delve_letting_chamber"]       = "Die Aderlasskammer"
 
 ------------------------------------------------------------------------
 -- Offene Welt (Beutejagd & Weltbosse)

@@ -103,6 +103,7 @@ L["season2_tab"]         = "Season 2 (12.1)"
 L["season3_tab"]         = "Season 3 (12.2)"
 L["patch_12_0"]          = "Patch 12.0"
 L["patch_12_1"]          = "Patch 12.1"
+L["patch_12_2"]          = "Patch 12.2"
 L["nemesis_delve_label"] = "(Nemesis Delve)"
 L["label_removed"]       = "(removed)"
 
@@ -305,6 +306,12 @@ L["delve_ring_of_glory"]         = "The Ring of Glory"
 L["delve_gnarldor_isle"]         = "Gnarldor Isle"
 L["delve_venomfall_deeps"]       = "Venomfall Deeps" -- Nemesis Delve
 L["delve_labyrinth_of_kindojan"] = "The Labyrinth of Kindo'jan" -- 12.1.5
+
+------------------------------------------------------------------------
+-- Season 3 delve names (12.2)
+------------------------------------------------------------------------
+L["delve_coreway_descent"]       = "Coreway Descent"
+L["delve_letting_chamber"]       = "The Letting Chamber"
 
 ------------------------------------------------------------------------
 -- Open World (Prey & World Bosses)

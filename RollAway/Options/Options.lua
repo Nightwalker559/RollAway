@@ -12,6 +12,7 @@ local SEASON2_DUNGEONS     = RA.DUNGEONS[2]
 local SEASON3_DUNGEONS     = RA.DUNGEONS[3]
 local SEASON1_DELVES       = RA.DELVES[1]
 local SEASON2_DELVES       = RA.DELVES[2]
+local SEASON3_DELVES       = RA.DELVES[3]
 local SEASON1_RAIDS        = RA.RAIDS[1]
 local SEASON2_RAIDS        = RA.RAIDS[2]
 local SEASON3_RAIDS        = RA.RAIDS[3]
@@ -520,12 +521,15 @@ BuildOptions = function()
     end)
     dlvAllCB.frame:SetPoint("TOPLEFT", dlvHeader, "BOTTOMLEFT", 0, -12)
 
-    -- One page grouped by patch; 12.1 (Season 2) delves stay hidden until RA.ACTIVE_SEASON is 2.
+    -- One page grouped by patch; a season's delves stay hidden until RA.ACTIVE_SEASON reaches it.
     local dlvSections = {
         { titleKey = "patch_12_0", items = SortedByName(SEASON1_DELVES, "delve_"), dbTable = RollAwayDBChar.delves },
     }
     if RA.ACTIVE_SEASON >= 2 then
         table.insert(dlvSections, { titleKey = "patch_12_1", items = SortedByName(SEASON2_DELVES, "delve_"), dbTable = RollAwayDBChar.delves_s2 })
+    end
+    if RA.ACTIVE_SEASON >= 3 then
+        table.insert(dlvSections, { titleKey = "patch_12_2", items = SortedByName(SEASON3_DELVES, "delve_"), dbTable = RollAwayDBChar.delves_s3 })
     end
 
     local dlvPrevAnchor   = dlvAllCB.frame

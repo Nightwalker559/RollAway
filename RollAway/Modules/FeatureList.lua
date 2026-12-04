@@ -85,7 +85,8 @@ local function BuildSections()
             { name = "feat_name_raids", info = "feat_raids", open = { tab = "raids" },
               on = function() return AnyTrue(char.raidAutoPassDifficulty) or AnyTrue(char.raids) end },
             { name = "feat_name_delves", info = "feat_delves", open = { tab = "delves" },
-              on = function() return char.delveAutoPassAll or AnyTrue(char.delves) or AnyTrue(char.delves_s2) end },
+              on = function() return char.delveAutoPassAll or AnyTrue(char.delves) or AnyTrue(char.delves_s2)
+                  or AnyTrue(char.delves_s3) end },
             { name = "feat_name_prey", info = "feat_prey", open = { tab = "prey" },
               on = function() return char.prey end, toggle = "char:prey" },
             { name = "feat_name_reminder", info = "reminder_info", open = { tab = "general" },
