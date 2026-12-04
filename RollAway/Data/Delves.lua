@@ -38,5 +38,6 @@ RA.DELVES[2] = {
 -- The Letting Chamber (Silvermoon City) has none yet: confirm in game.
 RA.DELVES[3] = {
     { key = "coreway_descent", mapID = 3097 },
-    { key = "letting_chamber", mapID = 3153 },
+    -- The Letting Chamber: presumably the S3 Nemesis Delve (user); no entrance found on the PTR yet
+    { key = "letting_chamber", mapID = 3153, nemesis = true },
 }
