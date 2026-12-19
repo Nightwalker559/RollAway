@@ -102,9 +102,9 @@ L["confirm_type_pass"]     = "Passen"
 L["season1_tab"]         = "Season 1"
 L["season2_tab"]         = "Season 2 (12.1)"
 L["season3_tab"]         = "Season 3 (12.2)"
-L["season_coming_soon"]  = "Demnächst verfügbar"
 L["patch_12_0"]          = "Patch 12.0"
 L["patch_12_1"]          = "Patch 12.1"
+L["patch_12_2"]          = "Patch 12.2"
 L["nemesis_delve_label"] = "(Nemesis-Tiefe)"
 L["label_removed"]       = "(entfernt)"
 
@@ -137,6 +137,12 @@ L["dungeon_murder_row"]           = "Mördergasse"
 L["dungeon_den_of_nalorakk"]      = "Nalorakks Bau"
 L["dungeon_blinding_vale"]        = "Das blendende Tal"
 L["dungeon_voidscar_arena"]       = "Arena der Leerennarbe"
+
+------------------------------------------------------------------------
+-- Season 3 Dungeon-Namen (12.2); die übrigen sechs stehen bei Season 1 und Legacy
+------------------------------------------------------------------------
+L["dungeon_thraegars_stand"] = "Bollwerk der Thraegar"
+L["dungeon_stonecore"]       = "Der Steinerne Kern"
 
 ------------------------------------------------------------------------
 -- Legacy-Dungeon-Namen für den Reiter "Alle Dungeons" (Modules\PortalOverview.lua)
@@ -255,6 +261,26 @@ L["raid_unbinding_of_kithix"] = "Die Entfesslung von Kith'ix" -- 12.1.5
 L["boss_kithix"]              = "Kith'ix"
 
 ------------------------------------------------------------------------
+-- Season 3 Schlachtzug: Der Weltenkern
+-- Bossnamen wie im deDE-Client des 12.2-PTR (Dump vom 2026-12-19); vor dem Release mit /rawnames prüfen.
+------------------------------------------------------------------------
+L["raid_worldcore"]                 = "Der Weltenkern"
+L["boss_azhemoth"]                  = "Azhemoth"
+L["boss_kethrezar_oblivions_grasp"] = "Keth'rezar, Griff der Vergessenheit"
+L["boss_forgewatcher_eccutus"]      = "Schmiedewächter Eccutus"
+L["boss_vixilath"]                  = "Vixilath"
+L["boss_gemellus_prime"]            = "Gemellus Alpha"
+L["boss_the_oracle"]                = "Das Orakel"
+L["boss_echo_of_archaedas"]         = "Echo von Archaedas"
+L["boss_xalatath"]                  = "Xal'atath"
+
+------------------------------------------------------------------------
+-- Season 3 Lair: Die Zahnradfeste
+------------------------------------------------------------------------
+L["raid_gearhold"]  = "Die Zahnradfeste"
+L["boss_noctinaxx"] = "Noctinaxx"
+
+------------------------------------------------------------------------
 -- Reiter Tiefen
 ------------------------------------------------------------------------
 L["delve_hint"]               = "Hake eine Tiefe an, um den Bonus Roll nach jedem Abschluss automatisch zu passen. Nicht angehakte Tiefen sind davon nicht betroffen."
@@ -282,6 +308,12 @@ L["delve_ring_of_glory"]         = "Der Ring des Ruhms"
 L["delve_gnarldor_isle"]         = "Knardorinsel"
 L["delve_venomfall_deeps"]       = "Giftfalltiefen"
 L["delve_labyrinth_of_kindojan"] = "Das Labyrinth von Kindo'jan" -- 12.1.5
+
+------------------------------------------------------------------------
+-- Season 3 Tiefen-Namen (12.2)
+------------------------------------------------------------------------
+L["delve_coreway_descent"]       = "Der Kernwegabstieg"
+L["delve_letting_chamber"]       = "Die Aderlasskammer"
 
 ------------------------------------------------------------------------
 -- Offene Welt (Beutejagd & Weltbosse)
@@ -383,6 +415,10 @@ L["qol_lfgqc_ps_standard"]     = "Lernen"
 L["qol_lfgqc_ps_relaxed"]      = "Entspannt"
 L["qol_lfgqc_ps_competitive"]  = "Kompetitiv"
 L["qol_lfgqc_ps_carry"]        = "Beförderung angeboten"
+
+------------------------------------------------------------------------
+-- Gegenstandsstufe der Gruppenmitglieder
+------------------------------------------------------------------------
 L["qol_gilvl_label"]               = "Gegenstandsstufe der Gruppenmitglieder"
 L["qol_gilvl_info"]                = "Zeigt die Gegenstandsstufe deiner Gruppenmitglieder neben den Gruppenfenstern von Blizzard. Mit ElvUI erscheint sie stattdessen in ElvUIs Einheitenfenstern: Trage den Tag [raw:ilvl] (oder [raw:ilvl:plain]) in ein Textfeld ein, z. B. Einheitenfenster > Gruppe > Name: [name] [raw:ilvl]. Jedes Mitglied wird einmal im Hintergrund inspiziert, nie im Kampf, und der Wert bleibt, solange es in der Gruppe ist (auch über /reload)."
 L["qol_gilvl_info_elvui"]          = "Zeigt die Gegenstandsstufe deiner Gruppenmitglieder in ElvUIs Einheitenfenstern: Trage den Tag [raw:ilvl] (oder [raw:ilvl:plain]) in ein Textfeld ein, z. B. Einheitenfenster > Gruppe > Name: [name] [raw:ilvl]. Jedes Mitglied wird einmal im Hintergrund inspiziert, nie im Kampf, und der Wert bleibt, solange es in der Gruppe ist (auch über /reload)."
@@ -595,13 +631,13 @@ L["greatvault_none"]        = "Keine unabgeholten Belohnungen in der Großen Sch
 ------------------------------------------------------------------------
 -- What's New
 ------------------------------------------------------------------------
-L["whatsnew_groupkeys_title"]   = "Gruppen-Keys im Portalfenster"
-L["whatsnew_groupkeys_desc"]    = "Das Portalfenster kann unter den Season-Portalen die Keys deiner Gruppe auflisten (Name, Stufe, Dungeon). Standardmäßig aus."
-L["whatsnew_groupkeys_location"] = "Portalfenster (/rat) > Optionen"
-L["whatsnew_gilvl_title"]       = "Gegenstandsstufe der Gruppenmitglieder"
-L["whatsnew_gilvl_desc"]        = "Zeigt die Gegenstandsstufe deiner Gruppenmitglieder in ElvUIs Einheitenfenstern mit den Tags [raw:ilvl] und [raw:ilvl:plain]. Standardmäßig aus. Blizzards Gruppenfenster folgen später."
-L["whatsnew_gilvl_location"]    = "Optionen > QoL > Gruppe"
-L["whatsnew_options_label"]     = "Optionen:"
+L["whatsnew_season3_title"]    = "Season-3-Daten"
+L["whatsnew_season3_desc"]     = "Die Dungeons, der Schlachtzug Der Weltenkern, Die Zahnradfeste und die Tiefen von Season 3 (Patch 12.2) sind im Addon enthalten. Ihre Optionen folgen mit dem Update zum Start der Season."
+L["whatsnew_season3_location"] = "Optionen > Dungeons / Schlachtzüge / Tiefen"
+L["whatsnew_prey_title"]       = "Beutejagd im Mantelgewölbe"
+L["whatsnew_prey_desc"]        = "Die automatische Passen-Funktion der Beutejagd gilt auch in der neuen Zone Mantelgewölbe."
+L["whatsnew_prey_location"]    = "Optionen > Offene Welt"
+L["whatsnew_options_label"]    = "Optionen:"
 
 ------------------------------------------------------------------------
 -- Funktionsübersicht (/raw features)

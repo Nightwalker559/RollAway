@@ -12,7 +12,7 @@ local ICON_GAP  = 4
 local initialized  = false
 local buttons      = {}
 local container    = nil
-local updateTicker = nil
+local glowEvents   = nil  -- frame that refreshes the glow while the entry form is open
 
 -- Display name of a dungeon: tooltip text and sort key.
 local function DungeonSortLabel(d)
@@ -22,8 +22,12 @@ local function DungeonSortLabel(d)
 end
 
 -- The season's dungeons via GetMapTable() (full list if that is empty), sorted by name.
+-- Dungeons without a known lfgID have no Group Finder activity to list and are left out.
 local function ActiveDungeons()
-    local source = RA.GetActiveSeasonDungeons()
+    local source = {}
+    for _, d in ipairs(RA.GetActiveSeasonDungeons()) do
+        if d.lfgID then source[#source + 1] = d end
+    end
     if not C_ChallengeMode then return RA.SortByLabel(source, DungeonSortLabel) end
     local cmIDs = C_ChallengeMode.GetMapTable()
     if not cmIDs or #cmIDs == 0 then return RA.SortByLabel(source, DungeonSortLabel) end
@@ -244,6 +248,8 @@ end
 -- handled here (event, timer as fallback).
 local seasonWait  -- frame that waits for the season data (created when needed)
 local fallbackPending = false  -- one fallback timer at a time, whoever calls Init
+local seasonRequests = 0       -- RequestMapInfo calls while the season is unknown
+local MAX_SEASON_REQUESTS = 5  -- no season answer by then (pre-season): stop asking
 
 local function Init()
     if initialized then return end
@@ -253,9 +259,9 @@ local function Init()
 
     -- GetCurrentSeason() is -1 until RequestMapInfo is answered.
     if not C_MythicPlus then return end
-    C_MythicPlus.RequestMapInfo()
     if C_MythicPlus.GetCurrentSeason() == -1 then
         -- CHALLENGE_MODE_MAPS_UPDATE answers RequestMapInfo; the timer covers no answer.
+        -- The event stays registered, so a late answer still completes Init.
         if not seasonWait then
             seasonWait = CreateFrame("Frame")
             seasonWait:SetScript("OnEvent", function(self)
@@ -264,6 +270,9 @@ local function Init()
             end)
         end
         seasonWait:RegisterEvent("CHALLENGE_MODE_MAPS_UPDATE")
+        if seasonRequests >= MAX_SEASON_REQUESTS then return end
+        seasonRequests = seasonRequests + 1
+        C_MythicPlus.RequestMapInfo()
         if not fallbackPending then
             fallbackPending = true
             C_Timer.After(3, function()
@@ -309,15 +318,18 @@ local function Init()
         HookDD(ec.CategoryDropdown)
     end
 
+    glowEvents = CreateFrame("Frame")
+    glowEvents:SetScript("OnEvent", RefreshGlow)
+
     -- Applies the options to the entry-creation frame on every open (and now if open).
     local function OnEntryCreationShown()
         if RollAwayDB and RollAwayDB.lfgQuickCreate then
             PushLayout(ec)
             SyncVisibility()
             RefreshGlow()
-            if not updateTicker then
-                updateTicker = C_Timer.NewTicker(2, RefreshGlow)
-            end
+            -- The owned keystone changes with the bags or after new map data.
+            glowEvents:RegisterEvent("BAG_UPDATE_DELAYED")
+            glowEvents:RegisterEvent("CHALLENGE_MODE_MAPS_UPDATE")
         else
             PopLayout(ec)
             container:Hide()
@@ -331,9 +343,7 @@ local function Init()
     end
 
     ec:HookScript("OnShow", OnEntryCreationShown)
-    ec:HookScript("OnHide", function()
-        if updateTicker then updateTicker:Cancel(); updateTicker = nil end
-    end)
+    ec:HookScript("OnHide", function() glowEvents:UnregisterAllEvents() end)
 
     if ec:IsShown() then OnEntryCreationShown() end
 end

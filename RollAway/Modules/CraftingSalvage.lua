@@ -349,7 +349,13 @@ end
 
 -- Runs after the list laid out its rows (ScrollBox Update) and after every change of the
 -- ticks; only writes the row's own count text.
+local countsAdjusted = false  -- the rows hold counts this feature wrote
+
 local function UpdateListCounts()
+    -- Feature off: Blizzard's own counts stand; one more pass puts them back after it was on.
+    local active = RollAwayDB.autoSalvageSlot and RollAwayDB.salvageSlotActive
+    if not active and not countsAdjusted then return end
+    countsAdjusted = active and true or false
     local page = ProfessionsFrame and ProfessionsFrame.CraftingPage
     local scrollBox = page and page.RecipeList and page.RecipeList.ScrollBox
     if not scrollBox then return end

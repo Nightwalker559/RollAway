@@ -142,7 +142,8 @@ local function TestQoLReminders()
     WithSettings({ durabilityWarning = true }, function() RA.CheckDurability(true) end)
 
     WithSettings({ instanceJoinReminder = true }, function()
-        RA.ShowJoinReminder("Windrunner Spire", true, 14)  -- true = force immediate timer (test mode)
+        local dungeon = RA.GetActiveSeasonDungeons()[1]
+        RA.ShowJoinReminder(RA_L["dungeon_"..dungeon.key], true, 14)  -- true = force immediate timer (test mode)
     end)
 
     WithSettings({ instanceJoinReminder = true, joinReminderKeyAddon = "teleport" }, function()

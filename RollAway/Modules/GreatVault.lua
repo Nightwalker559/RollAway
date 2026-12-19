@@ -10,6 +10,7 @@ local TIMER_DURATION = 30
 -- Frame (like Reminder.lua / Paragon.lua)
 
 local vaultFrame
+local vaultAlertShown  -- the reminder was handled this session
 
 local function CreateVaultFrame()
     if vaultFrame then return end
@@ -54,17 +55,17 @@ end
 local function CheckAndShow()
     if not (RollAwayDB and RollAwayDB.greatVaultAlert) then return end
     if not RA.IsMaxLevel() then return end  -- no Great Vault rewards below max level
-    if RA.vaultAlertShownThisSession then return end  -- already handled this session
+    if vaultAlertShown then return end  -- already handled this session
     if not HasUnclaimedRewards() then return end
 
-    RA.vaultAlertShownThisSession = true
+    vaultAlertShown = true
     RA.ShowGreatVaultFrame()
 end
 
 -- The vault was opened (or changed): the reminder has done its job for this session,
 -- so it hides and stays away until the next login.
 local function VaultHandled()
-    RA.vaultAlertShownThisSession = true
+    vaultAlertShown = true
     if vaultFrame and vaultFrame:IsShown() then vaultFrame:Hide() end
 end
 

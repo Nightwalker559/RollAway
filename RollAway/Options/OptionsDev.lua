@@ -1,7 +1,7 @@
 -- RollAway - Options/OptionsDev.lua
 -- The "Developer" options page (left nav: Logging / Tests / Tools / Commands), for developer
 -- characters only (RA.DEV_CHARS), built with the options window (RA.EnsureOptions). The buttons run the dev
--- commands (RA.RunDevCommand, Debug.lua).
+-- commands (RA.RunDevCommand, Core/DevTools.lua).
 
 local RA   = _G["RollAway"]
 local RA_L = RA.RA_L

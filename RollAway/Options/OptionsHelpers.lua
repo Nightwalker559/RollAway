@@ -492,7 +492,7 @@ local function MakeSeasonTabs(parent, anchorFrame, seasons)
 
     local classColor = RA.Skin.ClassColor()
 
-    -- devOnly season tabs (S1/S3) need debug mode.
+    -- devOnly season tabs (seasons other than RA.ACTIVE_SEASON) need debug mode.
     local devDebugActive = RollAwayDB and RollAwayDB.debug
 
     -- Tab row
@@ -534,7 +534,7 @@ local function MakeSeasonTabs(parent, anchorFrame, seasons)
         table.insert(RA.SeasonTabButtons, btn)
         if devDebugActive then btn:Enable() else btn:Disable() end
 
-        -- devOnly sub-tabs (legacy S1 / unreleased S3) only for dev characters with debug mode.
+        -- devOnly sub-tabs (seasons other than RA.ACTIVE_SEASON) only for dev characters with debug mode.
         if s.devOnly then
             devOnlyKeys[key] = true
             if not devDebugActive then btn:Hide() end

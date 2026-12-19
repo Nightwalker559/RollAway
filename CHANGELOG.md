@@ -2,6 +2,24 @@
 
 ---
 
+## 3.2.0
+
+### New
+- Season 3 data (patch 12.2) is in the addon: the dungeons (Thraegar's Stand, Maisara Caverns, Magisters' Terrace, Uldaman: Legacy of Tyr, Sanguine Depths, The Underrot, Iron Docks, The Stonecore), the raid The Worldcore with 8 bosses, the Gearhold lair (Noctinaxx) and the delves Coreway Descent and The Letting Chamber. Season 2 stays active, the Season 3 options follow with the update at the start of the season.
+- Prey auto-pass also works in the new zone The Mantle Vault.
+
+### Changed
+- TOC: added interface 120200 (patch 12.2).
+- Portal overview: a teleport that comes back in a later season is listed once and keeps the marker for your own keystone.
+- Group Finder quick select: the marker for your own keystone updates when your bags change instead of every two seconds.
+
+### Fixed
+- Vendor filter: the buyback tab is no longer dimmed.
+- Group Finder quick select: before a season has started, it stops asking for the season data after five tries instead of asking forever.
+- Options window: after switching debug mode, turning Legacy on no longer puts the Legacy tab over General.
+
+---
+
 ## 3.1.9
 
 ### New

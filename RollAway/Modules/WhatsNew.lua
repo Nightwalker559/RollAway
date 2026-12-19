@@ -5,20 +5,20 @@ local RA   = _G.RollAway
 local RA_L = RA.RA_L
 
 -- Bump with the entries below.
-local WHATS_NEW_VERSION = "3.1.8"
+local WHATS_NEW_VERSION = "3.2.0"
 
 -- Entry: { title, description, location }, all from RA_L (enUS + deDE). Only the
 -- CURRENT version's entries belong here; replace them when the version bumps.
 local FEATURES = {
     {
-        title       = RA_L["whatsnew_groupkeys_title"],
-        description = RA_L["whatsnew_groupkeys_desc"],
-        location    = RA_L["whatsnew_groupkeys_location"],
+        title       = RA_L["whatsnew_season3_title"],
+        description = RA_L["whatsnew_season3_desc"],
+        location    = RA_L["whatsnew_season3_location"],
     },
     {
-        title       = RA_L["whatsnew_gilvl_title"],
-        description = RA_L["whatsnew_gilvl_desc"],
-        location    = RA_L["whatsnew_gilvl_location"],
+        title       = RA_L["whatsnew_prey_title"],
+        description = RA_L["whatsnew_prey_desc"],
+        location    = RA_L["whatsnew_prey_location"],
     },
 }
 
