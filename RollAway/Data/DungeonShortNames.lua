@@ -11,12 +11,14 @@ RA.DUNGEON_SHORT_NAMES = {
     windrunner_spire = "WS",   maisara_caverns = "MC",    magisters_terrace = "MT",
     nexus_point_xenas = "NPX", altar_of_fangs = "AOF",    murder_row = "MR",
     den_of_nalorakk = "DON",   blinding_vale = "BV",      voidscar_arena = "VSA",
+    thraegars_stand = "TS",
     -- revived old dungeons (Season 1 / 2)
     algeth_ar_academy = "AA",  seat_of_triumvirate = "SEAT", skyreach = "SR",
     pit_of_saron = "POS",      kings_rest = "KR",         ruby_life_pools = "RLP",
     temple_of_sethraliss = "TOS",
     -- Cataclysm
     vortex_pinnacle = "VP",    throne_of_the_tides = "TOTT", grim_batol = "GB",
+    stonecore = "SC",
     -- Mists of Pandaria
     temple_of_the_jade_serpent = "TJS", siege_of_niuzao = "SNT", scholomance = "SCHOLO",
     scarlet_monastery = "SM",  scarlet_halls = "SH",      gate_of_the_setting_sun = "GSS",

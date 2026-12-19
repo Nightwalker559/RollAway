@@ -209,9 +209,15 @@ end
 
 local secondPassPending = false
 
+-- The buyback tab reuses the MerchantItemN rows: they show the items sold, never dimmed.
+local function ShowBuybackUndimmed()
+    ForEachMerchantButton(function(button) button:SetAlpha(1) end)
+end
+
 local function SecondPass()
     secondPassPending = false
-    if MerchantFrame and MerchantFrame:IsShown() and RollAwayDB and RollAwayDB.vendorFilterEnabled then
+    if MerchantFrame and MerchantFrame:IsShown() and MerchantFrame.selectedTab ~= 2
+        and RollAwayDB and RollAwayDB.vendorFilterEnabled then
         ForEachMerchantButton(ApplyVendorFilterButton)
     end
 end
@@ -241,6 +247,7 @@ local COLLECTION_EVENTS = { "NEW_TOY_ADDED", "NEW_MOUNT_ADDED", "NEW_PET_ADDED",
 function RA.InitVendorFilter()
     -- Central refresh point Blizzard calls on open, page change, and buy.
     hooksecurefunc("MerchantFrame_UpdateMerchantInfo", RA.ApplyVendorFilterFeature)
+    hooksecurefunc("MerchantFrame_UpdateBuybackInfo", ShowBuybackUndimmed)
     hooksecurefunc("BuyMerchantItem", ForgetUnknownItems)
 
     local f = CreateFrame("Frame")

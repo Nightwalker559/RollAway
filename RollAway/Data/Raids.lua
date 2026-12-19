@@ -43,6 +43,23 @@ RA.RAIDS[2][#RA.RAIDS[2] + 1] =
 RA.RAIDS[2][#RA.RAIDS[2] + 1] =
     { key = "kithix", encounterID = 3513, raid = "unbinding_of_kithix" }
 
+-- Season 3 raid bosses (The Worldcore, mapID 3051), journal order; IDs from /rawseason on
+-- the 12.2 PTR (build 71269).
+RA.RAIDS[3] = {
+    { key = "azhemoth",                  encounterID = 3540, raid = "worldcore" },
+    { key = "kethrezar_oblivions_grasp", encounterID = 3541, raid = "worldcore" },
+    { key = "forgewatcher_eccutus",      encounterID = 3542, raid = "worldcore" },
+    { key = "vixilath",                  encounterID = 3543, raid = "worldcore" },
+    { key = "gemellus_prime",            encounterID = 3545, raid = "worldcore" },
+    { key = "the_oracle",                encounterID = 3544, raid = "worldcore" },
+    { key = "echo_of_archaedas",         encounterID = 3546, raid = "worldcore" },
+    { key = "xalatath",                  encounterID = 3547, raid = "worldcore" },
+}
+
+-- Season 3 lair (The Gearhold, mapID 3086, one boss), matched like a regular raid boss.
+RA.RAIDS[3][#RA.RAIDS[3] + 1] =
+    { key = "noctinaxx", encounterID = 3549, raid = "gearhold" }
+
 -- Raid map IDs (instanceID of GetInstanceInfo) that get the reminder -> raid key above.
 -- Read by Reminder.lua, PetReminder.lua and /rawnames; one entry per raid of a season.
 RA.REMINDER_RAID_MAP_IDS = {
@@ -53,4 +70,6 @@ RA.REMINDER_RAID_MAP_IDS = {
     [3004] = "venomous_abyss",   -- The Venomous Abyss (S2)
     [2987] = "tidebound_grotto", -- Tidebound Grotto (S2, one boss)
     [3095] = "unbinding_of_kithix", -- The Unbinding of Kith'ix (12.1.5, one boss)
+    [3051] = "worldcore",        -- The Worldcore (S3)
+    [3086] = "gearhold",         -- The Gearhold (S3, one boss)
 }

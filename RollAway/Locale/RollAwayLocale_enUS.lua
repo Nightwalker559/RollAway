@@ -101,9 +101,9 @@ L["confirm_type_pass"]     = "Pass"
 L["season1_tab"]         = "Season 1"
 L["season2_tab"]         = "Season 2 (12.1)"
 L["season3_tab"]         = "Season 3 (12.2)"
-L["season_coming_soon"]  = "Coming soon"
 L["patch_12_0"]          = "Patch 12.0"
 L["patch_12_1"]          = "Patch 12.1"
+L["patch_12_2"]          = "Patch 12.2"
 L["nemesis_delve_label"] = "(Nemesis Delve)"
 L["label_removed"]       = "(removed)"
 
@@ -136,6 +136,12 @@ L["dungeon_murder_row"]           = "Murder Row"
 L["dungeon_den_of_nalorakk"]      = "Den of Nalorakk"
 L["dungeon_blinding_vale"]        = "The Blinding Vale"
 L["dungeon_voidscar_arena"]       = "Voidscar Arena"
+
+------------------------------------------------------------------------
+-- Season 3 dungeon names (12.2); the other six are under Season 1 and Legacy
+------------------------------------------------------------------------
+L["dungeon_thraegars_stand"] = "Thraegar's Stand"
+L["dungeon_stonecore"]       = "The Stonecore"
 
 ------------------------------------------------------------------------
 -- Legacy dungeon names for the "All Dungeons" tab (Modules\PortalOverview.lua)
@@ -254,6 +260,25 @@ L["raid_unbinding_of_kithix"] = "The Unbinding of Kith'ix" -- 12.1.5
 L["boss_kithix"]              = "Kith'ix"
 
 ------------------------------------------------------------------------
+-- Season 3 raid: The Worldcore
+------------------------------------------------------------------------
+L["raid_worldcore"]                 = "The Worldcore"
+L["boss_azhemoth"]                  = "Azhemoth"
+L["boss_kethrezar_oblivions_grasp"] = "Keth'rezar, Oblivion's Grasp"
+L["boss_forgewatcher_eccutus"]      = "Forgewatcher Eccutus"
+L["boss_vixilath"]                  = "Vixilath"
+L["boss_gemellus_prime"]            = "Gemellus Prime"
+L["boss_the_oracle"]                = "The Oracle"
+L["boss_echo_of_archaedas"]         = "Echo of Archaedas"
+L["boss_xalatath"]                  = "Xal'atath"
+
+------------------------------------------------------------------------
+-- Season 3 lair: The Gearhold
+------------------------------------------------------------------------
+L["raid_gearhold"]  = "The Gearhold"
+L["boss_noctinaxx"] = "Noctinaxx"
+
+------------------------------------------------------------------------
 -- Delves tab
 ------------------------------------------------------------------------
 L["delve_hint"]               = "Check a delve to automatically pass the bonus roll whenever you complete it. Unchecked delves are not affected."
@@ -281,6 +306,12 @@ L["delve_ring_of_glory"]         = "The Ring of Glory"
 L["delve_gnarldor_isle"]         = "Gnarldor Isle"
 L["delve_venomfall_deeps"]       = "Venomfall Deeps" -- Nemesis Delve
 L["delve_labyrinth_of_kindojan"] = "The Labyrinth of Kindo'jan" -- 12.1.5
+
+------------------------------------------------------------------------
+-- Season 3 delve names (12.2)
+------------------------------------------------------------------------
+L["delve_coreway_descent"]       = "Coreway Descent"
+L["delve_letting_chamber"]       = "The Letting Chamber"
 
 ------------------------------------------------------------------------
 -- Open World (Prey & World Bosses)
@@ -382,6 +413,10 @@ L["qol_lfgqc_ps_standard"]     = "Learning"
 L["qol_lfgqc_ps_relaxed"]      = "Relaxed"
 L["qol_lfgqc_ps_competitive"]  = "Competitive"
 L["qol_lfgqc_ps_carry"]        = "Carry Offered"
+
+------------------------------------------------------------------------
+-- Item level of group members
+------------------------------------------------------------------------
 L["qol_gilvl_label"]               = "Item level of group members"
 L["qol_gilvl_info"]                = "Shows the item level of your party members next to Blizzard's party frames. With ElvUI it shows in ElvUI's unit frames instead: put the tag [raw:ilvl] (or [raw:ilvl:plain]) into a text field, e.g. Unit Frames > Party > Name: [name] [raw:ilvl]. Each member is inspected once in the background, never in combat, and the value stays while they are in the group (also over /reload)."
 L["qol_gilvl_info_elvui"]          = "Shows the item level of your party members in ElvUI's unit frames: put the tag [raw:ilvl] (or [raw:ilvl:plain]) into a text field, e.g. Unit Frames > Party > Name: [name] [raw:ilvl]. Each member is inspected once in the background, never in combat, and the value stays while they are in the group (also over /reload)."
@@ -594,13 +629,13 @@ L["greatvault_none"]        = "No unclaimed Great Vault rewards."
 ------------------------------------------------------------------------
 -- What's New
 ------------------------------------------------------------------------
-L["whatsnew_groupkeys_title"]   = "Group keystones in the portal window"
-L["whatsnew_groupkeys_desc"]    = "The portal window can list your group's keystones (name, level, dungeon) below the season portals. Off by default."
-L["whatsnew_groupkeys_location"] = "Portal window (/rat) > Options"
-L["whatsnew_gilvl_title"]       = "Item level of group members"
-L["whatsnew_gilvl_desc"]        = "Shows the item level of your party members in ElvUI's unit frames with the tags [raw:ilvl] and [raw:ilvl:plain]. Off by default. Blizzard's party frames follow later."
-L["whatsnew_gilvl_location"]    = "Options > QoL > Group"
-L["whatsnew_options_label"]     = "Options:"
+L["whatsnew_season3_title"]    = "Season 3 data"
+L["whatsnew_season3_desc"]     = "The dungeons, the raid The Worldcore, the Gearhold lair and the delves of Season 3 (patch 12.2) are in the addon. Their options follow with the update at the start of the season."
+L["whatsnew_season3_location"] = "Options > Dungeons / Raids / Delves"
+L["whatsnew_prey_title"]       = "Prey in The Mantle Vault"
+L["whatsnew_prey_desc"]        = "Prey auto-pass also works in the new zone The Mantle Vault."
+L["whatsnew_prey_location"]    = "Options > Open World"
+L["whatsnew_options_label"]    = "Options:"
 
 ------------------------------------------------------------------------
 -- Feature overview (/raw features)

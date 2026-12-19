@@ -87,11 +87,21 @@ local function EntryLabel(e)
     return RA_L[e.nameKey]
 end
 
--- All dungeon teleports ever handed out.
+-- All dungeon teleports ever handed out, each spell once: a dungeon that returns in a later
+-- season (or from the legacy list) keeps its teleport and would show up twice. Newest season
+-- first, the legacy list last: only season entries carry the lfgID for the own-key marker.
 local function GetAllDungeonTeleports()
-    local list = CollectEntries({}, RA.LEGACY_DUNGEON_TELEPORTS or {})
-    for s = 1, RA.ACTIVE_SEASON do
-        CollectEntries(list, RA.DUNGEONS[s] or {}, "midnight")
+    local all = {}
+    for s = RA.ACTIVE_SEASON, 1, -1 do
+        CollectEntries(all, RA.DUNGEONS[s] or {}, "midnight")
+    end
+    CollectEntries(all, RA.LEGACY_DUNGEON_TELEPORTS or {})
+    local list, seen = {}, {}
+    for _, e in ipairs(all) do
+        if not seen[e.spellID] then
+            seen[e.spellID] = true
+            list[#list + 1] = e
+        end
     end
     return list
 end

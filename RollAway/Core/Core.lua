@@ -55,10 +55,13 @@ RA.DBGError = DBGError
 ------------------------------------------------------------------------
 local SEASON1_DUNGEONS      = RA.DUNGEONS[1]
 local SEASON2_DUNGEONS      = RA.DUNGEONS[2]
+local SEASON3_DUNGEONS      = RA.DUNGEONS[3]
 local SEASON1_DELVES        = RA.DELVES[1]
 local SEASON2_DELVES        = RA.DELVES[2]
+local SEASON3_DELVES        = RA.DELVES[3]
 local SEASON1_RAIDS         = RA.RAIDS[1]
 local SEASON2_RAIDS         = RA.RAIDS[2]
+local SEASON3_RAIDS         = RA.RAIDS[3]
 local LEGACY_RAID_BOSSES    = RA.LEGACY_RAIDS
 
 ------------------------------------------------------------------------
@@ -72,10 +75,13 @@ local LEGACY_ENCOUNTER_MAP = {}
 
 for _, d in ipairs(SEASON1_DUNGEONS)     do DUNGEON_MAP[d.mapID] = d.key ; DUNGEON_ENTRY_MAP[d.mapID] = d end
 for _, d in ipairs(SEASON2_DUNGEONS)     do DUNGEON_MAP[d.mapID] = d.key ; DUNGEON_ENTRY_MAP[d.mapID] = d end
+for _, d in ipairs(SEASON3_DUNGEONS)     do DUNGEON_MAP[d.mapID] = d.key ; DUNGEON_ENTRY_MAP[d.mapID] = d end
 for _, d in ipairs(SEASON1_DELVES)       do DELVE_MAP[d.mapID]                = d.key  end
 for _, d in ipairs(SEASON2_DELVES)       do DELVE_MAP[d.mapID]                = d.key  end
+for _, d in ipairs(SEASON3_DELVES)       do DELVE_MAP[d.mapID]                = d.key  end
 for _, b in ipairs(SEASON1_RAIDS)        do RAID_ENCOUNTER_MAP[b.encounterID] = b.key  end
 for _, b in ipairs(SEASON2_RAIDS)        do RAID_ENCOUNTER_MAP[b.encounterID] = b.key  end
+for _, b in ipairs(SEASON3_RAIDS)        do RAID_ENCOUNTER_MAP[b.encounterID] = b.key  end
 for _, b in ipairs(LEGACY_RAID_BOSSES)   do LEGACY_ENCOUNTER_MAP[b.encounterID] = b.raid end
 
 RA.DUNGEON_MAP          = DUNGEON_MAP
@@ -215,9 +221,11 @@ RA.defaults = {
 RA.defaultsChar = {
     dungeons     = {},
     dungeons_s2  = {},
+    dungeons_s3  = {},
     dungeonAutoPassAll = false,
     delves       = {},
     delves_s2    = {},
+    delves_s3    = {},
     delveAutoPassAll = false,
     raids        = {},
     raidAutoPassDifficulty = { lfr = false, normal = false, heroic = false, mythic = false },
@@ -620,10 +628,13 @@ function RA.InitCharDB()
 
     FillMissing(RollAwayDBChar.dungeons,     SEASON1_DUNGEONS, "key")
     FillMissing(RollAwayDBChar.dungeons_s2,  SEASON2_DUNGEONS, "key")
+    FillMissing(RollAwayDBChar.dungeons_s3,  SEASON3_DUNGEONS, "key")
     FillMissing(RollAwayDBChar.delves,       SEASON1_DELVES,   "key")
     FillMissing(RollAwayDBChar.delves_s2,    SEASON2_DELVES,   "key")
+    FillMissing(RollAwayDBChar.delves_s3,    SEASON3_DELVES,   "key")
     FillMissing(RollAwayDBChar.raids,        SEASON1_RAIDS,    "key")
     FillMissing(RollAwayDBChar.raids,        SEASON2_RAIDS,    "key")
+    FillMissing(RollAwayDBChar.raids,        SEASON3_RAIDS,    "key")
     FillMissing(RollAwayDBChar.legacy_raids, LEGACY_RAID_BOSSES, "raid")
     -- Account-wide mirror, used with legacyAccountWide.
     FillMissing(RA.db.global.legacy_raids,   LEGACY_RAID_BOSSES, "raid")
