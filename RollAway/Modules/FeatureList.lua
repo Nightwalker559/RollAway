@@ -74,7 +74,7 @@ local function BuildSections()
               on = function() return not RollAwayDB.lootFrameAutoCloseDisabled end, open = { tab = "general" },
               toggle = "lootFrameAutoCloseDisabled", invert = true },
             { name = "confirm_roll_title", info = "confirm_roll_hint",
-              on = function() return AnyTrue(RollAwayDB.confirmRoll) end, open = { tab = "raids" } },
+              on = function() return AnyTrue(RollAwayDB.confirmRoll) end, open = { tab = "general" } },
             { name = "legacy_section_title", info = "feat_legacy",
               on = DB("legacy"), open = { tab = "general" }, toggle = "legacy" },
         } },

@@ -60,8 +60,9 @@ RA.RAIDS[3] = {
 RA.RAIDS[3][#RA.RAIDS[3] + 1] =
     { key = "noctinaxx", encounterID = 3549, raid = "gearhold" }
 
--- Raid map IDs (instanceID of GetInstanceInfo) that get the reminder -> raid key above.
--- Read by Reminder.lua, PetReminder.lua and /rawnames; one entry per raid of a season.
+-- Raid map IDs (instanceID of GetInstanceInfo) -> raid key above; one entry per raid of a
+-- season. Without it there is no auto-pass by difficulty, reminder or pet hint in that raid
+-- (Core/Season.lua: IsActiveRaidInstance; PetReminder.lua; /rawnames).
 RA.REMINDER_RAID_MAP_IDS = {
     [2912] = "voidspire",        -- The Voidspire (S1)
     [2939] = "dreamrift",        -- The Dreamrift (S1)

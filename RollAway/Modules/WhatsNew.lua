@@ -97,9 +97,12 @@ local function CreateWhatsNewFrame()
     okBtn:SetPoint("BOTTOM", f, "BOTTOM", 0, 12)
     okBtn:SetText(RA_L["reminder_okay"])
     RA.Skin.Button(okBtn)
-    okBtn:SetScript("OnClick", function()
-        RollAwayDB.whatsNewSeen = WHATS_NEW_VERSION
-        f:Hide()
+    okBtn:SetScript("OnClick", function() f:Hide() end)
+
+    -- Seen once closed by any way. OnHide also fires when the whole UI is hidden
+    -- (the window itself stays shown then).
+    f:HookScript("OnHide", function(self)
+        if not self:IsShown() then RollAwayDB.whatsNewSeen = WHATS_NEW_VERSION end
     end)
 
     return f

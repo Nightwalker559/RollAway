@@ -41,7 +41,7 @@ autoAcceptFrame:RegisterEvent("PARTY_INVITE_REQUEST")
 autoAcceptFrame:SetScript("OnEvent", function(_, _, _, _, _, _, _, _, inviterGUID)
     if not RollAwayDB or not RollAwayDB.autoAcceptInvite then return end
     -- Not while grouped or queued (would disturb an LFG/premade group).
-    if IsInGroup() or (QueueStatusMinimapButton and QueueStatusMinimapButton:IsShown()) then return end
+    if IsInGroup() or (QueueStatusButton and QueueStatusButton:IsShown()) then return end
     if not IsKnownInviter(inviterGUID) then return end
 
     AcceptGroup()

@@ -111,7 +111,7 @@ L["label_removed"]       = "(removed)"
 -- Dungeons tab
 ------------------------------------------------------------------------
 L["dungeon_hint"]               = "Check a dungeon to automatically pass the bonus roll whenever you complete it. Unchecked dungeons are not affected."
-L["dungeon_autopass_all_label"] = "Auto-pass ALL dungeons (any season)"
+L["dungeon_autopass_all_label"] = "Auto-pass ALL dungeons of the current season"
 
 ------------------------------------------------------------------------
 -- Season 1 dungeon names (= localized return value of GetInstanceInfo)
@@ -214,7 +214,7 @@ L["raid_diff_heroic"]         = "Heroic"
 L["raid_diff_mythic"]         = "Mythic"
 L["raid_hint"]                = "Check a boss to automatically pass the bonus roll after every kill. Unchecked bosses are not affected."
 L["raid_diff_autopass_title"] = "Bonus Roll Auto-Pass by Difficulty"
-L["raid_diff_autopass_hint"]  = "Auto-passes the bonus roll for every boss at the selected difficulty, combinable with individual boss checkboxes below."
+L["raid_diff_autopass_hint"]  = "Auto-passes the bonus roll for every boss of the current raids at the selected difficulty, combinable with individual boss checkboxes below."
 
 ------------------------------------------------------------------------
 -- Season 1 raids (Voidspire, Dreamrift, March on Quel'Danas, Sporefall)
@@ -314,7 +314,7 @@ L["delve_coreway_descent"]       = "Coreway Descent"
 L["delve_letting_chamber"]       = "The Letting Chamber"
 
 ------------------------------------------------------------------------
--- Open World (Prey & World Bosses)
+-- Open World (Prey)
 ------------------------------------------------------------------------
 L["prey_title"]        = "Prey"
 L["prey_hint"]         = "When enabled, the bonus roll is automatically passed for Prey encounters in the Midnight zones of the open world."

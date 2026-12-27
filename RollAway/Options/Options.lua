@@ -398,9 +398,27 @@ BuildOptions = function()
     end
     SetLootFrameFeatureEnabled(not RollAwayDB.lootFrameAutoCloseDisabled)
 
+    -- Roll confirmation popups (any loot roll, not tied to season data).
+    local rollConfirmLabel = gen:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    rollConfirmLabel:SetPoint("TOPLEFT", cbHideLegacy.frame, "BOTTOMLEFT", 0, -20)
+    rollConfirmLabel:SetText(RA_L["confirm_roll_title"])
+
+    MakeInfoMark(gen, rollConfirmLabel, RA_L["confirm_roll_title"], RA_L["confirm_roll_hint"])
+
+    local rollConfirmRow = MakeCheckboxRow(gen, rollConfirmLabel, {
+        { key = "need",     label = RA_L["confirm_type_need"] },
+        { key = "greed",    label = RA_L["confirm_type_greed"] },
+        { key = "transmog", label = RA_L["confirm_type_transmog"] },
+        { key = "pass",     label = RA_L["confirm_type_pass"] },
+    }, RollAwayDB.confirmRoll, function(k, checked)
+        RollAwayDB.confirmRoll[k] = checked
+        RA.SetRollConfirmEnabled(k, checked)
+    end)
+    rollConfirmRow:SetPoint("TOPLEFT", rollConfirmLabel, "BOTTOMLEFT", 0, -12)  -- as under the other large headings
+
     -- Bonus roll reminder (own section: shown when entering a Mythic dungeon/raid).
     local reminderSectionLabel = gen:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    reminderSectionLabel:SetPoint("TOPLEFT", cbHideLegacy.frame, "BOTTOMLEFT", 0, -20)
+    reminderSectionLabel:SetPoint("TOPLEFT", rollConfirmRow, "BOTTOMLEFT", 0, -20)
     reminderSectionLabel:SetText(RA_L["bonusroll_reminder_section_title"])
 
     local cbReminder = MakeCB(gen, RA_L["reminder_label"], RollAwayDB.showReminder, function(checked)
@@ -434,9 +452,8 @@ BuildOptions = function()
 
     -- Row 3: Legacy
     local legacyLabel = gen:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    -- The label hangs below the last visible checkbox (below hideRow it would cover the
-    -- legacy-hide checkbox).
-    legacyLabel:SetPoint("TOPLEFT", (showBonusRollReminder and cbWarn or cbHideLegacy).frame, "BOTTOMLEFT", 0, -20)
+    -- The label hangs below the last visible element of the sections above.
+    legacyLabel:SetPoint("TOPLEFT", showBonusRollReminder and cbWarn.frame or rollConfirmRow, "BOTTOMLEFT", 0, -20)
     legacyLabel:SetText(RA_L["legacy_section_title"])
 
     -- onChange is set below (cbLegacy:SetCallback) once legacyTabBtn exists; the
@@ -474,7 +491,7 @@ BuildOptions = function()
         for _, cb in ipairs(dngS3Checkboxes) do cb:SetDisabled(locked) end
     end
 
-    -- All dungeons (any season): OR with the per-dungeon boxes, like the raid difficulty switch.
+    -- All dungeons of the active season: OR with the per-dungeon boxes, like the raid difficulty switch.
     local dngAllCB = MakeCB(dng, RA_L["dungeon_autopass_all_label"], RollAwayDBChar.dungeonAutoPassAll, function(checked)
         RollAwayDBChar.dungeonAutoPassAll = checked
         ApplyDungeonAllLock()
@@ -575,26 +592,9 @@ BuildOptions = function()
     local raidPanel = tabPanels["raids"]
     local raidHeader = MakeTabHeader(raidPanel, RA_L["tab_raids"], RA_L["raid_hint"])
 
-    -- Roll confirmation popups (any loot roll, not tied to season data).
-    local rollConfirmLabel = raidPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    rollConfirmLabel:SetPoint("TOPLEFT", raidHeader, "BOTTOMLEFT", 0, -12)
-    rollConfirmLabel:SetText(RA_L["confirm_roll_title"])
-
-    MakeInfoMark(raidPanel, rollConfirmLabel, RA_L["confirm_roll_title"], RA_L["confirm_roll_hint"])
-
-    local rollConfirmRow = MakeCheckboxRow(raidPanel, rollConfirmLabel, {
-        { key = "need",     label = RA_L["confirm_type_need"] },
-        { key = "greed",    label = RA_L["confirm_type_greed"] },
-        { key = "transmog", label = RA_L["confirm_type_transmog"] },
-        { key = "pass",     label = RA_L["confirm_type_pass"] },
-    }, RollAwayDB.confirmRoll, function(k, checked)
-        RollAwayDB.confirmRoll[k] = checked
-        RA.SetRollConfirmEnabled(k, checked)
-    end)
-
-    -- Auto-pass by raid difficulty (all seasons/bosses, OR with the per-boss boxes).
+    -- Auto-pass by raid difficulty (the active season's raids, OR with the per-boss boxes).
     local raidDiffLabel = raidPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    raidDiffLabel:SetPoint("TOPLEFT", rollConfirmRow, "BOTTOMLEFT", 0, -14)
+    raidDiffLabel:SetPoint("TOPLEFT", raidHeader, "BOTTOMLEFT", 0, -12)
     raidDiffLabel:SetText(RA_L["raid_diff_autopass_title"])
 
     MakeInfoMark(raidPanel, raidDiffLabel, RA_L["raid_diff_autopass_title"], RA_L["raid_diff_autopass_hint"])

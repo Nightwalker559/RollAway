@@ -45,13 +45,13 @@ local function ActiveDungeons()
     return RA.SortByLabel(#out > 0 and out or source, DungeonSortLabel)
 end
 
--- Playstyle set in the EC frame, else the saved default.
+-- Playstyle set in the EC frame, else the saved default (only while auto-apply is on).
 local function CurrentPlaystyle()
     local ec = LFGListFrame and LFGListFrame.EntryCreation
     if ec and type(ec.generalPlaystyle) == "number" and ec.generalPlaystyle > 0 then
         return ec.generalPlaystyle
     end
-    return (RollAwayDB and RollAwayDB.lfgDefaultPlaystyle) or 0
+    return (RollAwayDB and RollAwayDB.lfgAutoPlaystyle and RollAwayDB.lfgDefaultPlaystyle) or 0
 end
 
 -- Keystone glow on the button of the dungeon the player's keystone belongs to.
@@ -233,7 +233,8 @@ local function MakeButton(parent, dungeon, index)
             isCrossFactionListing = true,
             isPrivateGroup        = false,
             newPlayerFriendly     = false,
-            playstyle             = CurrentPlaystyle(),
+            playstyle             = Enum.LFGEntryPlaystyle.None,  -- as Blizzard's ListGroup()
+            generalPlaystyle      = CurrentPlaystyle(),
             requiredDungeonScore  = 0,
             requiredItemLevel     = 0,
             requiredPvpRating     = 0,

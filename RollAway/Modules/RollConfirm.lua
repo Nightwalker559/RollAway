@@ -15,6 +15,8 @@ RA.RegisterPopup("ROLLAWAY_CONFIRM_ROLL", {
     button2      = NO,
     OnAccept     = function(_, data)
         if not (data and data.btn) then return end
+        -- The frame may show the next item by now (the roll ran out while the popup was open).
+        if data.getRollID() ~= data.rollID then return end
 
         -- BoP items (most Transmog rolls) need ConfirmLootRoll after the roll: armed first.
         RA.ArmRollConfirm(data.rollID)
@@ -43,7 +45,7 @@ local function AttachOverlay(btn, getRollID, rollDef)
         if not rollID then return end
         local _, name = GetLootRollItemInfo(rollID)
         StaticPopup_Show("ROLLAWAY_CONFIRM_ROLL", RA_L["confirm_type_"..rollDef.dbKey], name or "?",
-            { rollID = rollID, btn = btn })
+            { rollID = rollID, btn = btn, getRollID = getRollID })
     end)
 
     btn.raRollOverlay = overlay
