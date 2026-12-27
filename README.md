@@ -16,7 +16,7 @@ For World of Warcraft: Midnight (Season 2, 12.1 and 12.1.5). English and German.
 
 ## Loot and bonus rolls
 
-- **Bonus roll auto-pass** for the Midnight content you tick: dungeons, delves, raid bosses (per boss or a whole difficulty) and Prey hunts. World bosses and lairs fought as raid instances count as raid bosses. A popup on entering a Mythic dungeon or raid shows your Voidcore currency and rolls, with an optional warning when an auto-pass is active.
+- **Bonus roll auto-pass** for the Midnight content you tick: dungeons, delves, raid bosses (per boss or a whole difficulty) and Prey hunts. Dungeons and raids of the current season; lairs fought as raid instances count as raid bosses. A popup on entering a Mythic dungeon or raid shows your Voidcore currency and rolls, with an optional warning when an auto-pass is active.
 - **Roll confirmation:** a popup before you roll Need, Greed, Transmog or Pass on group loot, for any raid.
 - **Legacy auto-roll** for older raids (Dragonflight, The War Within): Need, then Greed, then Transmog, or Pass; optionally account-wide.
 - **Group loot history:** closes after the last roll with your delay and a safety timeout, optionally hidden per raid difficulty.

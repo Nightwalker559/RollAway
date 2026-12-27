@@ -16,6 +16,9 @@
 - Roll confirmation: "Yes" no longer rolls on the next item if the first roll ran out while the popup was open.
 - After a profile reset without reloading, newly ticked boxes are saved again.
 - The What's New window no longer comes back after closing it with the X button.
+- Group Finder quick select: a saved playstyle is no longer used while the auto playstyle option is off.
+
+---
 
 ## 3.2.0
 

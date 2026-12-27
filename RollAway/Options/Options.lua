@@ -414,6 +414,7 @@ BuildOptions = function()
         RollAwayDB.confirmRoll[k] = checked
         RA.SetRollConfirmEnabled(k, checked)
     end)
+    rollConfirmRow:SetPoint("TOPLEFT", rollConfirmLabel, "BOTTOMLEFT", 0, -12)  -- as under the other large headings
 
     -- Bonus roll reminder (own section: shown when entering a Mythic dungeon/raid).
     local reminderSectionLabel = gen:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
@@ -490,7 +491,7 @@ BuildOptions = function()
         for _, cb in ipairs(dngS3Checkboxes) do cb:SetDisabled(locked) end
     end
 
-    -- All dungeons (any season): OR with the per-dungeon boxes, like the raid difficulty switch.
+    -- All dungeons of the active season: OR with the per-dungeon boxes, like the raid difficulty switch.
     local dngAllCB = MakeCB(dng, RA_L["dungeon_autopass_all_label"], RollAwayDBChar.dungeonAutoPassAll, function(checked)
         RollAwayDBChar.dungeonAutoPassAll = checked
         ApplyDungeonAllLock()
@@ -591,7 +592,7 @@ BuildOptions = function()
     local raidPanel = tabPanels["raids"]
     local raidHeader = MakeTabHeader(raidPanel, RA_L["tab_raids"], RA_L["raid_hint"])
 
-    -- Auto-pass by raid difficulty (all seasons/bosses, OR with the per-boss boxes).
+    -- Auto-pass by raid difficulty (the active season's raids, OR with the per-boss boxes).
     local raidDiffLabel = raidPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
     raidDiffLabel:SetPoint("TOPLEFT", raidHeader, "BOTTOMLEFT", 0, -12)
     raidDiffLabel:SetText(RA_L["raid_diff_autopass_title"])
