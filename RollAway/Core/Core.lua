@@ -639,6 +639,8 @@ function RA.InitCharDB()
     -- Account-wide mirror, used with legacyAccountWide.
     FillMissing(RA.db.global.legacy_raids,   LEGACY_RAID_BOSSES, "raid")
 
+    RA.ClearPastSeasonChecks(RollAwayDBChar)
+
     -- Delves removed from the game pool stay disabled.
     if RA.ACTIVE_SEASON >= 2 then
         for _, d in ipairs(SEASON1_DELVES) do

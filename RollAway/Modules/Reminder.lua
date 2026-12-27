@@ -1,5 +1,5 @@
 -- RollAway - Modules/Reminder.lua
--- Popup reminder when entering Mythic dungeons or raids of the addon's season data.
+-- Popup reminder when entering Mythic dungeons or raids of the active season.
 
 local RA   = _G["RollAway"]
 local RA_L = RA.RA_L
@@ -153,7 +153,7 @@ function RA.ShowReminder()
 
     local tabKey, msgKey
 
-    if instanceType == "party" and DUNGEON_MAP[instanceID] then
+    if instanceType == "party" and RA.IsActiveDungeon(DUNGEON_MAP[instanceID]) then
         -- Dungeons: Mythic and Mythic+ only (cached diffID)
         if not RA.MYTHIC_DUNGEON_DIFFICULTY_IDS[RA.cachedDiffID] then
             DBG("Reminder: dungeon not Mythic (diffID:", RA.cachedDiffID, ") – skipping")
@@ -162,7 +162,7 @@ function RA.ShowReminder()
         tabKey = "dungeons"
         msgKey = "reminder_dungeon"
 
-    elseif instanceType == "raid" and REMINDER_RAID_MAP_IDS[instanceID] then
+    elseif instanceType == "raid" and RA.IsActiveRaidInstance(instanceID) then
         tabKey = "raids"
         msgKey = "reminder_raid"
     end

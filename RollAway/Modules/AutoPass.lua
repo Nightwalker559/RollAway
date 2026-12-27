@@ -115,9 +115,10 @@ local function ComputeAutoPassState()
     if not RollAwayDB or not RollAwayDBChar then return false end
     if not RA.BONUS_ROLLS_ENABLED then return false end
 
-    -- 1. Dungeon (by mapID): the dungeon is checked or "all dungeons" is on.
+    -- 1. Dungeon of the active season (by mapID): checked, or "all dungeons" is on.
     local key = GetCurrentDungeonKey()
-    if key and (RA.IsDungeonChecked(RollAwayDBChar, key) or RollAwayDBChar.dungeonAutoPassAll) then
+    if key and RA.IsActiveDungeon(key)
+       and (RA.IsDungeonChecked(RollAwayDBChar, key) or RollAwayDBChar.dungeonAutoPassAll) then
         return true, RollAwayDBChar.dungeonAutoPassAll and "dungeon_all" or ("dungeon:" .. key)
     end
 
@@ -127,11 +128,13 @@ local function ComputeAutoPassState()
         return true, RollAwayDBChar.delveAutoPassAll and "delve_all" or ("delve:" .. key)
     end
 
-    -- 3. Raid boss: the boss is checked or the whole difficulty is.
+    -- 3. Raid boss: the boss is checked, or the whole difficulty is (active season's raids
+    -- only; the developer switch also allows old ones).
     key = GetCurrentRaidBossKey()
     if key and RollAwayDBChar.raids[key] then
         return true, "raid:" .. key
-    elseif RA.cachedInstanceType == "raid" then
+    elseif RA.cachedInstanceType == "raid"
+       and (RA.IsActiveRaidInstance(RA.cachedInstanceID) or RA.devTest.oldRaidAutoPass) then
         local bucket = GetRaidDifficultyBucket()
         if bucket and RollAwayDBChar.raidAutoPassDifficulty[bucket] then
             return true, "raid_difficulty:" .. bucket

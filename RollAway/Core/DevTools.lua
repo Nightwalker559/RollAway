@@ -104,10 +104,12 @@ local function TestReminders()
     local savedID     = RA.cachedInstanceID
     local savedDiff   = RA.cachedDiffID
     local savedInstID = RollAwayDBChar.lastReminderInstID
-    -- Mythic raid (The Venomous Abyss), general reminder off, Mythic auto-pass on:
+    -- Mythic raid of the active season, general reminder off, Mythic auto-pass on:
     -- the popup shown is the auto-pass warning (red status line).
     RA.cachedInstanceType         = "raid"
-    RA.cachedInstanceID           = 3004
+    for mapID in pairs(RA.REMINDER_RAID_MAP_IDS) do
+        if RA.IsActiveRaidInstance(mapID) then RA.cachedInstanceID = mapID; break end
+    end
     RA.cachedDiffID               = 16
     RollAwayDBChar.lastReminderInstID = nil
 

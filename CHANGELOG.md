@@ -6,7 +6,8 @@
 
 ### Changed
 - The roll confirmation settings moved from the Raids tab to the General tab, so they can also be reached below maximum level.
-- Dungeon and Raid tabs of an older season stay visible while something is still ticked there, so it can be turned off.
+- Bonus roll auto-pass and the reminder now only cover dungeons and raids of the current season, including "all dungeons" and the raid difficulty boxes.
+- Dungeon and raid boss ticks of past seasons are removed.
 
 ### Fixed
 - Group Finder quick select: the chosen playstyle is now shown on your listed group.

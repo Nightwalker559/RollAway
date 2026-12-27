@@ -41,18 +41,13 @@ local RAID_DIFF_ITEMS = {
     { key = "mythic", label = RA_L["raid_diff_mythic"] },
 }
 
--- Season sub-tabs of the Dungeons and Raids tabs. Other seasons are dev-only (debug mode),
--- except an older one with boxes still on (`hasChecks`): they could not be unchecked else.
-local function SeasonTabDefs(hasChecks)
-    local labels = { RA_L["season1_tab"], RA_L["season2_tab"], RA_L["season3_tab"] }
-    local defs = {}
-    for season = 1, 3 do
-        local active = season == RA.ACTIVE_SEASON
-        local old    = season < RA.ACTIVE_SEASON and hasChecks(RollAwayDBChar, season)
-        defs[season] = { key = "s" .. season, label = labels[season],
-                         devOnly = not (active or old), default = active }
-    end
-    return defs
+-- Season sub-tabs of the Dungeons and Raids tabs; other seasons are dev-only (debug mode).
+local function SeasonTabDefs()
+    return {
+        { key = "s1", label = RA_L["season1_tab"], devOnly = (RA.ACTIVE_SEASON ~= 1), default = (RA.ACTIVE_SEASON == 1) },
+        { key = "s2", label = RA_L["season2_tab"],   devOnly = (RA.ACTIVE_SEASON ~= 2), default = (RA.ACTIVE_SEASON == 2) },
+        { key = "s3", label = RA_L["season3_tab"],   devOnly = (RA.ACTIVE_SEASON ~= 3), default = (RA.ACTIVE_SEASON == 3) },
+    }
 end
 
 -- Invisible 1x1 frame at a season panel's top-left.
@@ -84,7 +79,7 @@ function RA.OnDebugModeChanged(checked)
         b:SetShown(checked)
     end
     for _, b in ipairs(RA.SeasonTabButtons or {}) do
-        if checked or b.raKeepEnabled then b:Enable() else b:Disable() end
+        if checked then b:Enable() else b:Disable() end
         if b.raRefresh then b.raRefresh() end
     end
     for _, reflow in ipairs(RA.SeasonTabReflows or {}) do reflow() end
@@ -508,7 +503,7 @@ BuildOptions = function()
     dngSeasonAnchor:SetPoint("TOPLEFT", dngAllCB.frame, "BOTTOMLEFT", 0, -3)
     dngSeasonAnchor:SetSize(PAGE_W, 1)
 
-    local dngSeasons = MakeSeasonTabs(dng, dngSeasonAnchor, SeasonTabDefs(RA.SeasonHasDungeonChecks))
+    local dngSeasons = MakeSeasonTabs(dng, dngSeasonAnchor, SeasonTabDefs())
 
     -- Season 1 / 2 / 3 content
     local _, dngS1CB = MakeCheckboxGrid(dngSeasons["s1"], MakeSeasonAnchor(dngSeasons["s1"]), -8,
@@ -613,7 +608,7 @@ BuildOptions = function()
     raidSeasonAnchor:SetPoint("TOPLEFT", raidDiffRow, "BOTTOMLEFT", 0, -3)  -- 14 to the tab row, like Dungeons
     raidSeasonAnchor:SetSize(PAGE_W, 1)
 
-    local raidSeasons = MakeSeasonTabs(raidPanel, raidSeasonAnchor, SeasonTabDefs(RA.SeasonHasRaidChecks))
+    local raidSeasons = MakeSeasonTabs(raidPanel, raidSeasonAnchor, SeasonTabDefs())
 
     -- Groups bosses into `sections` (boss.raid == section.key), in section order.
     local function FillRaidSections(sections, bosses)

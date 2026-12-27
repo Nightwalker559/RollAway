@@ -112,7 +112,7 @@ L["label_removed"]       = "(entfernt)"
 -- Reiter Dungeons
 ------------------------------------------------------------------------
 L["dungeon_hint"]               = "Hake einen Dungeon an, um den Bonus Roll nach jedem Abschluss automatisch zu passen. Nicht angehakte Dungeons sind davon nicht betroffen."
-L["dungeon_autopass_all_label"] = "ALLE Dungeons automatisch passen (jede Season)"
+L["dungeon_autopass_all_label"] = "ALLE Dungeons der aktuellen Season automatisch passen"
 
 ------------------------------------------------------------------------
 -- Season 1 Dungeon-Namen (= lokalisierter Rückgabewert von GetInstanceInfo)
@@ -215,7 +215,7 @@ L["raid_diff_heroic"]         = "Heroisch"
 L["raid_diff_mythic"]         = "Mythisch"
 L["raid_hint"]                = "Hake einen Raidboss an, um den Bonus Roll nach jedem Kill automatisch zu passen. Nicht angehakte Bosse sind davon nicht betroffen."
 L["raid_diff_autopass_title"] = "Bonusroll Auto-Pass nach Schwierigkeit"
-L["raid_diff_autopass_hint"]  = "Passt den Bonus Roll für alle Bosse der gewählten Schwierigkeit automatisch, kombinierbar mit den einzelnen Boss-Checkboxen unten."
+L["raid_diff_autopass_hint"]  = "Passt den Bonus Roll für alle Bosse der aktuellen Schlachtzüge in der gewählten Schwierigkeit automatisch, kombinierbar mit den einzelnen Boss-Checkboxen unten."
 
 ------------------------------------------------------------------------
 -- Season 1 Schlachtzüge (Leerenspitze, Traumriss, Marsch auf Quel'Danas, Sporenfall)
