@@ -41,13 +41,18 @@ local RAID_DIFF_ITEMS = {
     { key = "mythic", label = RA_L["raid_diff_mythic"] },
 }
 
--- Season sub-tabs of the Dungeons and Raids tabs; other seasons are dev-only (debug mode).
-local function SeasonTabDefs()
-    return {
-        { key = "s1", label = RA_L["season1_tab"], devOnly = (RA.ACTIVE_SEASON ~= 1), default = (RA.ACTIVE_SEASON == 1) },
-        { key = "s2", label = RA_L["season2_tab"],   devOnly = (RA.ACTIVE_SEASON ~= 2), default = (RA.ACTIVE_SEASON == 2) },
-        { key = "s3", label = RA_L["season3_tab"],   devOnly = (RA.ACTIVE_SEASON ~= 3), default = (RA.ACTIVE_SEASON == 3) },
-    }
+-- Season sub-tabs of the Dungeons and Raids tabs. Other seasons are dev-only (debug mode),
+-- except an older one with boxes still on (`hasChecks`): they could not be unchecked else.
+local function SeasonTabDefs(hasChecks)
+    local labels = { RA_L["season1_tab"], RA_L["season2_tab"], RA_L["season3_tab"] }
+    local defs = {}
+    for season = 1, 3 do
+        local active = season == RA.ACTIVE_SEASON
+        local old    = season < RA.ACTIVE_SEASON and hasChecks(RollAwayDBChar, season)
+        defs[season] = { key = "s" .. season, label = labels[season],
+                         devOnly = not (active or old), default = active }
+    end
+    return defs
 end
 
 -- Invisible 1x1 frame at a season panel's top-left.
@@ -79,7 +84,7 @@ function RA.OnDebugModeChanged(checked)
         b:SetShown(checked)
     end
     for _, b in ipairs(RA.SeasonTabButtons or {}) do
-        if checked then b:Enable() else b:Disable() end
+        if checked or b.raKeepEnabled then b:Enable() else b:Disable() end
         if b.raRefresh then b.raRefresh() end
     end
     for _, reflow in ipairs(RA.SeasonTabReflows or {}) do reflow() end
@@ -398,9 +403,26 @@ BuildOptions = function()
     end
     SetLootFrameFeatureEnabled(not RollAwayDB.lootFrameAutoCloseDisabled)
 
+    -- Roll confirmation popups (any loot roll, not tied to season data).
+    local rollConfirmLabel = gen:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    rollConfirmLabel:SetPoint("TOPLEFT", cbHideLegacy.frame, "BOTTOMLEFT", 0, -20)
+    rollConfirmLabel:SetText(RA_L["confirm_roll_title"])
+
+    MakeInfoMark(gen, rollConfirmLabel, RA_L["confirm_roll_title"], RA_L["confirm_roll_hint"])
+
+    local rollConfirmRow = MakeCheckboxRow(gen, rollConfirmLabel, {
+        { key = "need",     label = RA_L["confirm_type_need"] },
+        { key = "greed",    label = RA_L["confirm_type_greed"] },
+        { key = "transmog", label = RA_L["confirm_type_transmog"] },
+        { key = "pass",     label = RA_L["confirm_type_pass"] },
+    }, RollAwayDB.confirmRoll, function(k, checked)
+        RollAwayDB.confirmRoll[k] = checked
+        RA.SetRollConfirmEnabled(k, checked)
+    end)
+
     -- Bonus roll reminder (own section: shown when entering a Mythic dungeon/raid).
     local reminderSectionLabel = gen:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    reminderSectionLabel:SetPoint("TOPLEFT", cbHideLegacy.frame, "BOTTOMLEFT", 0, -20)
+    reminderSectionLabel:SetPoint("TOPLEFT", rollConfirmRow, "BOTTOMLEFT", 0, -20)
     reminderSectionLabel:SetText(RA_L["bonusroll_reminder_section_title"])
 
     local cbReminder = MakeCB(gen, RA_L["reminder_label"], RollAwayDB.showReminder, function(checked)
@@ -434,9 +456,8 @@ BuildOptions = function()
 
     -- Row 3: Legacy
     local legacyLabel = gen:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    -- The label hangs below the last visible checkbox (below hideRow it would cover the
-    -- legacy-hide checkbox).
-    legacyLabel:SetPoint("TOPLEFT", (showBonusRollReminder and cbWarn or cbHideLegacy).frame, "BOTTOMLEFT", 0, -20)
+    -- The label hangs below the last visible element of the sections above.
+    legacyLabel:SetPoint("TOPLEFT", showBonusRollReminder and cbWarn.frame or rollConfirmRow, "BOTTOMLEFT", 0, -20)
     legacyLabel:SetText(RA_L["legacy_section_title"])
 
     -- onChange is set below (cbLegacy:SetCallback) once legacyTabBtn exists; the
@@ -487,7 +508,7 @@ BuildOptions = function()
     dngSeasonAnchor:SetPoint("TOPLEFT", dngAllCB.frame, "BOTTOMLEFT", 0, -3)
     dngSeasonAnchor:SetSize(PAGE_W, 1)
 
-    local dngSeasons = MakeSeasonTabs(dng, dngSeasonAnchor, SeasonTabDefs())
+    local dngSeasons = MakeSeasonTabs(dng, dngSeasonAnchor, SeasonTabDefs(RA.SeasonHasDungeonChecks))
 
     -- Season 1 / 2 / 3 content
     local _, dngS1CB = MakeCheckboxGrid(dngSeasons["s1"], MakeSeasonAnchor(dngSeasons["s1"]), -8,
@@ -575,26 +596,9 @@ BuildOptions = function()
     local raidPanel = tabPanels["raids"]
     local raidHeader = MakeTabHeader(raidPanel, RA_L["tab_raids"], RA_L["raid_hint"])
 
-    -- Roll confirmation popups (any loot roll, not tied to season data).
-    local rollConfirmLabel = raidPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    rollConfirmLabel:SetPoint("TOPLEFT", raidHeader, "BOTTOMLEFT", 0, -12)
-    rollConfirmLabel:SetText(RA_L["confirm_roll_title"])
-
-    MakeInfoMark(raidPanel, rollConfirmLabel, RA_L["confirm_roll_title"], RA_L["confirm_roll_hint"])
-
-    local rollConfirmRow = MakeCheckboxRow(raidPanel, rollConfirmLabel, {
-        { key = "need",     label = RA_L["confirm_type_need"] },
-        { key = "greed",    label = RA_L["confirm_type_greed"] },
-        { key = "transmog", label = RA_L["confirm_type_transmog"] },
-        { key = "pass",     label = RA_L["confirm_type_pass"] },
-    }, RollAwayDB.confirmRoll, function(k, checked)
-        RollAwayDB.confirmRoll[k] = checked
-        RA.SetRollConfirmEnabled(k, checked)
-    end)
-
     -- Auto-pass by raid difficulty (all seasons/bosses, OR with the per-boss boxes).
     local raidDiffLabel = raidPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    raidDiffLabel:SetPoint("TOPLEFT", rollConfirmRow, "BOTTOMLEFT", 0, -14)
+    raidDiffLabel:SetPoint("TOPLEFT", raidHeader, "BOTTOMLEFT", 0, -12)
     raidDiffLabel:SetText(RA_L["raid_diff_autopass_title"])
 
     MakeInfoMark(raidPanel, raidDiffLabel, RA_L["raid_diff_autopass_title"], RA_L["raid_diff_autopass_hint"])
@@ -609,7 +613,7 @@ BuildOptions = function()
     raidSeasonAnchor:SetPoint("TOPLEFT", raidDiffRow, "BOTTOMLEFT", 0, -3)  -- 14 to the tab row, like Dungeons
     raidSeasonAnchor:SetSize(PAGE_W, 1)
 
-    local raidSeasons = MakeSeasonTabs(raidPanel, raidSeasonAnchor, SeasonTabDefs())
+    local raidSeasons = MakeSeasonTabs(raidPanel, raidSeasonAnchor, SeasonTabDefs(RA.SeasonHasRaidChecks))
 
     -- Groups bosses into `sections` (boss.raid == section.key), in section order.
     local function FillRaidSections(sections, bosses)

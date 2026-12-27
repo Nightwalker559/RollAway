@@ -233,7 +233,8 @@ local function MakeButton(parent, dungeon, index)
             isCrossFactionListing = true,
             isPrivateGroup        = false,
             newPlayerFriendly     = false,
-            playstyle             = CurrentPlaystyle(),
+            playstyle             = Enum.LFGEntryPlaystyle.None,  -- as Blizzard's ListGroup()
+            generalPlaystyle      = CurrentPlaystyle(),
             requiredDungeonScore  = 0,
             requiredItemLevel     = 0,
             requiredPvpRating     = 0,

@@ -2,6 +2,20 @@
 
 ---
 
+## 3.2.1
+
+### Changed
+- The roll confirmation settings moved from the Raids tab to the General tab, so they can also be reached below maximum level.
+- Dungeon and Raid tabs of an older season stay visible while something is still ticked there, so it can be turned off.
+
+### Fixed
+- Group Finder quick select: the chosen playstyle is now shown on your listed group.
+- Auto-accept of invites no longer accepts while you are waiting in a queue.
+- Auto combat logging now also starts in the Lair difficulties Mythic Flex and World.
+- Roll confirmation: "Yes" no longer rolls on the next item if the first roll ran out while the popup was open.
+- After a profile reset without reloading, newly ticked boxes are saved again.
+- The What's New window no longer comes back after closing it with the X button.
+
 ## 3.2.0
 
 ### New

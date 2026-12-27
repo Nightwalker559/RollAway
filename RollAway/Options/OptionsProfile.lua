@@ -133,7 +133,10 @@ RegisterConfirmPopup("ROLLAWAY_PROFILE_RESET", {
                              "lastAdvLogReminderInstID" }) do
             keep[k] = RollAwayDBChar[k]
         end
-        wipe(RollAwayDBChar)
+        -- Sub-tables are emptied, not replaced: the open window's checkboxes write into them.
+        for k, v in pairs(RollAwayDBChar) do
+            if type(v) == "table" then wipe(v) else RollAwayDBChar[k] = nil end
+        end
         for k, v in pairs(keep) do RollAwayDBChar[k] = v end
         RA.InitCharDB()
         RA.PromptProfileReload()

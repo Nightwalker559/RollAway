@@ -14,16 +14,20 @@ local DUNGEON_DB_FIELDS = { [1] = "dungeons", [2] = "dungeons_s2", [3] = "dungeo
 
 local activeDungeonKeys  -- [key] = true for the active season's dungeons, built on first use
 
+local function ActiveDungeonKeys()
+    if not activeDungeonKeys then
+        activeDungeonKeys = {}
+        for _, d in ipairs(RA.GetActiveSeasonDungeons()) do activeDungeonKeys[d.key] = true end
+    end
+    return activeDungeonKeys
+end
+
 -- Whether the auto-pass checkbox of dungeon `key` is on. A dungeon of the active season
 -- counts only through that season's box: a revived dungeon keeps its key across seasons,
 -- and the older season's tab is hidden, so its box could not be unchecked any more. Other
 -- dungeons count through any season's box.
 function RA.IsDungeonChecked(char, key)
-    if not activeDungeonKeys then
-        activeDungeonKeys = {}
-        for _, d in ipairs(RA.GetActiveSeasonDungeons()) do activeDungeonKeys[d.key] = true end
-    end
-    if activeDungeonKeys[key] then
+    if ActiveDungeonKeys()[key] then
         local active = char[DUNGEON_DB_FIELDS[RA.ACTIVE_SEASON]]
         return active and active[key] or false
     end
@@ -39,6 +43,22 @@ function RA.AnyDungeonChecked(char)
         for key, on in pairs(char[field] or {}) do
             if on and RA.IsDungeonChecked(char, key) then return true end
         end
+    end
+    return false
+end
+
+-- Whether `season`'s dungeon tab holds a box that still has an effect (see IsDungeonChecked).
+function RA.SeasonHasDungeonChecks(char, season)
+    for key, on in pairs(char[DUNGEON_DB_FIELDS[season]] or {}) do
+        if on and (season == RA.ACTIVE_SEASON or not ActiveDungeonKeys()[key]) then return true end
+    end
+    return false
+end
+
+-- Whether any boss box of `season`'s raids is on.
+function RA.SeasonHasRaidChecks(char, season)
+    for _, boss in ipairs(RA.RAIDS[season] or {}) do
+        if char.raids[boss.key] then return true end
     end
     return false
 end

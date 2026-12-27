@@ -532,7 +532,6 @@ local function MakeSeasonTabs(parent, anchorFrame, seasons)
         -- Tracked so the debug checkbox can enable/disable all.
         RA.SeasonTabButtons = RA.SeasonTabButtons or {}
         table.insert(RA.SeasonTabButtons, btn)
-        if devDebugActive then btn:Enable() else btn:Disable() end
 
         -- devOnly sub-tabs (seasons other than RA.ACTIVE_SEASON) only for dev characters with debug mode.
         if s.devOnly then
@@ -554,6 +553,16 @@ local function MakeSeasonTabs(parent, anchorFrame, seasons)
     end
 
     ReflowTabButtons()
+
+    -- Without debug mode the buttons are clickable only if there is more than one to choose.
+    local visible = 0
+    for _, s in ipairs(seasons) do
+        if not s.devOnly then visible = visible + 1 end
+    end
+    for _, btn in ipairs(buttonOrder) do
+        btn.raKeepEnabled = visible > 1
+        if devDebugActive or btn.raKeepEnabled then btn:Enable() else btn:Disable() end
+    end
 
     -- Registered so the debug checkbox can re-flow the rows (Dungeons + Raids).
     RA.SeasonTabReflows = RA.SeasonTabReflows or {}

@@ -7,12 +7,12 @@ local DBG  = RA.DBG
 
 local MYTHIC_DUNGEON_DIFFICULTY_IDS = RA.MYTHIC_DUNGEON_DIFFICULTY_IDS
 
--- Raid difficulty ID -> its logging option.
+-- Raid difficulty bucket (RA.RAID_DIFFICULTY_BUCKET, includes Lairs) -> its logging option.
 local RAID_LOG_OPTION = {
-    [16] = "autoLogRaidMythic",
-    [15] = "autoLogRaidHeroic",
-    [14] = "autoLogRaidNormal",
-    [17] = "autoLogRaidLFR",
+    mythic = "autoLogRaidMythic",
+    heroic = "autoLogRaidHeroic",
+    normal = "autoLogRaidNormal",
+    lfr    = "autoLogRaidLFR",
 }
 
 -- "Current season raids only" is on and this raid is not in the running season
@@ -31,7 +31,7 @@ local function DetermineDesiredLogState()
 
     if iType == "raid" then
         if SkipLegacyRaid() then return false end
-        local option = RAID_LOG_OPTION[RA.cachedDiffID]
+        local option = RAID_LOG_OPTION[RA.RAID_DIFFICULTY_BUCKET[RA.cachedDiffID] or ""]
         return option ~= nil and db[option] == true
 
     elseif iType == "party" then
