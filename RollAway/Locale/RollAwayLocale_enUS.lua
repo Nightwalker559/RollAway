@@ -314,7 +314,7 @@ L["delve_coreway_descent"]       = "Coreway Descent"
 L["delve_letting_chamber"]       = "The Letting Chamber"
 
 ------------------------------------------------------------------------
--- Open World (Prey & World Bosses)
+-- Open World (Prey)
 ------------------------------------------------------------------------
 L["prey_title"]        = "Prey"
 L["prey_hint"]         = "When enabled, the bonus roll is automatically passed for Prey encounters in the Midnight zones of the open world."

@@ -262,7 +262,7 @@ L["boss_kithix"]              = "Kith'ix"
 
 ------------------------------------------------------------------------
 -- Season 3 Schlachtzug: Der Weltenkern
--- Bossnamen wie im deDE-Client des 12.2-PTR (Dump vom 2026-12-19); vor dem Release mit /rawnames prüfen.
+-- Bossnamen wie im deDE-Client des 12.2-PTR (Dump vom 2026-12-19); vor dem Start von Season 3 mit /rawnames prüfen.
 ------------------------------------------------------------------------
 L["raid_worldcore"]                 = "Der Weltenkern"
 L["boss_azhemoth"]                  = "Azhemoth"
@@ -316,7 +316,7 @@ L["delve_coreway_descent"]       = "Der Kernwegabstieg"
 L["delve_letting_chamber"]       = "Die Aderlasskammer"
 
 ------------------------------------------------------------------------
--- Offene Welt (Beutejagd & Weltbosse)
+-- Offene Welt (Beutejagd)
 ------------------------------------------------------------------------
 L["prey_title"]        = "Beutejagd"
 L["prey_hint"]         = "Wenn aktiviert, wird der Bonus Roll bei Beutejagd-Begegnungen in den Midnight-Gebieten der offenen Welt automatisch gepasst."
